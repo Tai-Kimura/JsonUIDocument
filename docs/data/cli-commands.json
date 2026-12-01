@@ -3605,6 +3605,44 @@
     },
     {
       "binary": "jui",
+      "command": "viz slack gmail-auth",
+      "synopsis": "jui viz slack gmail-auth",
+      "purpose": {
+        "en": "Make the read-only key the sorting factory uses to read the Gmail spam folder, once. Make an OAuth client of the Desktop app type in Google Cloud first (consent screen Internal, scope gmail.readonly only). The command asks for the client ID and the secret at a prompt (the secret is not shown), opens Google's consent page in the browser, and takes the answer on 127.0.0.1 at a free port, waiting 300 seconds. It writes the refresh token into slack.json's gmail.spamApi, keeping the file at 0600; the access token is written nowhere, and a key whose scope is anything but gmail.readonly is thrown away. Exits 0 when the key is written, 2 when the ID or the secret is empty, and 1 on no answer, no consent or a failed exchange.",
+        "ja": "仕分け工場が Gmail の迷惑メールを読むための読み取り専用の鍵を、一度だけ作る。先に Google Cloud で、種類が「デスクトップ アプリ」の OAuth クライアントを作っておく（同意画面は「内部」、scope は gmail.readonly だけ）。コマンドはクライアント ID と secret をプロンプトで聞き（secret は表示しない）、ブラウザで Google の同意画面を開き、127.0.0.1 の空いているポートで 300 秒まで答えを待つ。更新の鍵（refresh token）を slack.json の gmail.spamApi に書き、ファイルを 0600 に保つ。access token はどこにも書かず、scope が gmail.readonly だけでない鍵は捨てる。鍵を書けば exit 0、ID か secret が空なら exit 2、答えが無い・同意が無い・鍵の取り換えに失敗したときは exit 1。"
+      },
+      "options": [],
+      "examples": [
+        {
+          "language": "bash",
+          "code": "$ jui viz slack gmail-auth"
+        }
+      ],
+      "aliases": [],
+      "seeAlso": [
+        "jui viz serve",
+        "jui viz doctor"
+      ],
+      "verifiedAgainst": {
+        "version": "2.5.66",
+        "columns": 80,
+        "python": "3.12",
+        "helpHash": "64ea5775d7e8e8cb127b7b1d107ea64b793ff192d371062dda8ecf41525094c7",
+        "cardHash": "c4e389b04c3c46dcf0e920da35cda1d50bdfb1fc12185d75c4c7895d1d302b4f",
+        "fieldHashes": {
+          "binary": "7ef9768d037d",
+          "command": "14db962257d6",
+          "synopsis": "8c7e9da89928",
+          "purpose": "0eb9a6872bdb",
+          "options": "357b9e47f539",
+          "examples": "dab4c4664393",
+          "aliases": "98edafdd23a8",
+          "seeAlso": "175e10d02d65"
+        }
+      }
+    },
+    {
+      "binary": "jui",
       "command": "viz peers",
       "synopsis": "jui viz peers",
       "purpose": {
