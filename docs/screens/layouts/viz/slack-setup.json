@@ -1625,6 +1625,78 @@
                 {
                   "type": "View",
                   "orientation": "vertical",
+                  "id": "section_proposals",
+                  "width": "matchParent",
+                  "height": "wrapContent",
+                  "paddings": [
+                    24,
+                    32,
+                    24,
+                    32
+                  ],
+                  "background": "surface",
+                  "child": [
+                    {
+                      "type": "Label",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "fontSize": 26,
+                      "fontWeight": "bold",
+                      "fontColor": "ink",
+                      "text": "section_proposals_heading"
+                    },
+                    {
+                      "type": "Label",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "fontSize": 16,
+                      "fontColor": "ink_muted",
+                      "text": "section_proposals_b0_text"
+                    },
+                    {
+                      "type": "CodeBlock",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "code": "{\n  \"proposals\": {\n    \"enabled\": true,\n    \"incident\": {\n      \"enabled\": true,\n      \"graceMinutes\": 30,\n      \"orphanHours\": 6,\n      \"useLlm\": true,\n      \"readAlso\": true,\n      \"rules\": [\n        {\"name\": \"monitor-a\", \"from\": [\"@monitor.example.com\"],\n         \"alert\": \"\\\\b(ALERT|DOWN)\\\\b\", \"recovery\": \"\\\\b(RESOLVED|UP)\\\\b\",\n         \"key\": \"\\\\] (?P<key>\\\\S+) \"}\n      ]\n    },\n    \"remind\": {\n      \"enabled\": true,\n      \"useLlm\": true,\n      \"everyHours\": {\"security\": 24, \"account\": 48, \"deadline\": 24, \"other_action\": 72},\n      \"rules\": [\n        {\"name\": \"sign-in\", \"from\": [\"@accounts.example.com\"],\n         \"subject\": \"(?i)security|sign-in\", \"category\": \"security\"}\n      ]\n    },\n    \"llm\": {\"maxChars\": 2000, \"minConfidence\": 0.6, \"maxCallsPerRun\": 30},\n    \"mute\": [],\n    \"maxOpen\": 200,\n    \"maxPerSender\": 5,\n    \"retentionDays\": 30,\n    \"auditDays\": 90\n  }\n}",
+                      "language": "json",
+                      "filename": "slack.json",
+                      "showLineNumbers": false,
+                      "copyable": true
+                    },
+                    {
+                      "type": "Label",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "fontSize": 16,
+                      "fontColor": "ink_muted",
+                      "text": "section_proposals_b2_text"
+                    },
+                    {
+                      "type": "Label",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "fontSize": 16,
+                      "fontColor": "ink_muted",
+                      "text": "section_proposals_b3_text"
+                    },
+                    {
+                      "type": "Label",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "fontSize": 16,
+                      "fontColor": "ink_muted",
+                      "text": "section_proposals_b4_text"
+                    }
+                  ]
+                },
+                {
+                  "type": "View",
+                  "orientation": "vertical",
                   "id": "section_measured",
                   "width": "matchParent",
                   "height": "wrapContent",
@@ -1840,6 +1912,12 @@
                           "id": "toc_gmail",
                           "label": "toc_row_gmail",
                           "anchor": "section_gmail",
+                          "level": 1
+                        },
+                        {
+                          "id": "toc_proposals",
+                          "label": "toc_row_proposals",
+                          "anchor": "section_proposals",
                           "level": 1
                         },
                         {
