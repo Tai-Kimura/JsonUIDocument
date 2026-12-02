@@ -14081,8 +14081,8 @@
       "ja": "効いてくるプラグインの版"
     },
     "section_update_b12_body": {
-      "en": "• The plugin is what makes a question wait longer than 5 minutes.\n• The plugin is what lets the card's Stop (停止) stop a session (see Talk, prompts and notifications).",
-      "ja": "• プラグインがあると、質問の待ちが 5 分より長く効きます。\n• プラグインがあると、カードの「停止」でセッションが止まります（「会話、プロンプト、通知」を参照）。"
+      "en": "• The plugin is what makes a question wait longer than 5 minutes.\n• The plugin is what lets the card's Stop (停止) stop a session (see Talk, prompts and notifications).\n• From 1.5.0 the plugin tells the session that an instruction sent from CodeView's review screen is yours (see Messages between sessions).",
+      "ja": "• プラグインがあると、質問の待ちが 5 分より長く効きます。\n• プラグインがあると、カードの「停止」でセッションが止まります（「会話、プロンプト、通知」を参照）。\n• 1.5.0 から、CodeView のレビュー画面から送られた指示があなたからの指示だと、プラグインがセッションに伝えます（「セッション間のメッセージ」を参照）。"
     },
     "toc_row_update": {
       "en": "Update to a new version",
@@ -18401,6 +18401,30 @@
     "toc_row_talk": {
       "en": "See it in Talk",
       "ja": "トークで見る"
+    },
+    "section_review_heading": {
+      "en": "Instructions from another tool: the review route",
+      "ja": "外の道具から指示を受ける口"
+    },
+    "section_review_b0_text": {
+      "en": "From 2.5.69 the jui viz server has a route through which another tool on this machine sends an instruction to one session: POST /api/review/send. The tool that uses it is CodeView's review screen. Before sending, it shows the session and the whole text in its own confirmation, and it sends only when you press its button. CodeView's screen has not been released yet, so this page only says that the route exists.",
+      "ja": "2.5.69 から、jui viz のサーバーに、この機械の外の道具から 1 つのセッションへ指示を送る口 POST /api/review/send ができました。使うのは CodeView のレビュー画面です。送る前に自分の確認の画面で送り先のセッションと全文を見せ、ボタンを押した時だけ送ります。CodeView 側の画面はまだ配られていないので、ここでは口があることだけを書きます。"
+    },
+    "section_review_b1_text": {
+      "en": "• The text goes the way a prompt typed in the page goes, through the jui-viz channel, with one fixed first line before it: Instruction from the user, sent from CodeView's review screen by the user's action (id: <id>). That first line alone marks a review instruction; the same words further down are part of the text.\n• As with jui viz message, the id is recorded in talk.db before sending, so the same id is never sent twice, and a send whose outcome is unknown is never retried by itself. The text is not kept: only the id, a hash, the time, the session and the outcome.\n• What was sent shows in the card's History (応答の履歴) under From CodeView's review screen (the jui-viz channel), and the event log records it.\n• POST /api/prompt, the page's own route, is unchanged.\nThis section is written from the shipped source.",
+      "ja": "• 文は、ページで打ったプロンプトと同じ道（jui-viz の channel）を通り、先頭に決まった 1 行が付きます: Instruction from the user, sent from CodeView's review screen by the user's action (id: <id>). この先頭の 1 行だけが「レビューからの指示」の印で、2 行目より下に同じ言葉があっても本文の一部です。\n• jui viz message と同じく、送る前に id を talk.db に控えるので、同じ id で二度は送らず、結果の分からない送信を自分で送り直すこともありません。本文は残さず、残すのは id・ハッシュ・時刻・セッション・結果だけです。\n• 送った物は、カードの「応答の履歴」に「CodeView のレビュー画面から（jui-viz の channel）」の見出しで出て、イベントログにも残ります。\n• ページから送る口 POST /api/prompt の動きは変わりません。\nこの節は、出荷されたソースから書いています。"
+    },
+    "section_review_b2_title": {
+      "en": "The plugin is 1.5.0",
+      "ja": "プラグインは 1.5.0"
+    },
+    "section_review_b2_body": {
+      "en": "With this route the jui-viz plugin went from 1.4.0 to 1.5.0. The new plugin tells the session that a text beginning with that line is your instruction. A session already running keeps the old plugin until you start it again or run /reload-plugins. With the old plugin the instruction still arrives the same way, and nothing breaks.",
+      "ja": "この口に合わせて、jui-viz プラグインが 1.4.0 から 1.5.0 になりました。新しいプラグインは、あの 1 行で始まる文があなたからの指示だとセッションに伝えます。動いているセッションは、起動し直すか /reload-plugins を実行するまで、前のプラグインのままです。前のプラグインでも同じ道で届き、動きは壊れません。"
+    },
+    "toc_row_review": {
+      "en": "Instructions from another tool: the review route",
+      "ja": "外の道具から指示を受ける口"
     },
     "section_safety_heading": {
       "en": "What it can reach",
