@@ -14086,6 +14086,18 @@
       "en": "The file as it was before the change is saved in `~/.local/state/jui-viz/backups/` (`$XDG_STATE_HOME/jui-viz` or `$JUI_VIZ_HOME` instead, when you set one).",
       "ja": "書き換える前のファイルは `~/.local/state/jui-viz/backups/` に保存されます（`$XDG_STATE_HOME/jui-viz` や `$JUI_VIZ_HOME` を設定していればそちら）。"
     },
+    "section_install_b11_text": {
+      "en": "The plugin or the relay, not both",
+      "ja": "プラグインか中継か、両方は入れない"
+    },
+    "section_install_b12_text": {
+      "en": "The plugin already carries the permission relay. Do not also run `jui viz relay install` while the plugin is installed: with both, every session runs two jui-viz channels. From jsonui-cli 2.6.1 a prompt still goes to the one the session was started with, but `jui viz doctor` reports the relay row as NG (installed twice) and tells you to keep one. Keep the plugin and remove the extra registration. With the plugin installed, neither `jui viz doctor` nor the page suggests `jui viz relay install` any more; the page tells you to start with `plugin:jui-viz@jsonui`.",
+      "ja": "プラグインには、許可の要求を中継する仕組みがもう入っています。プラグインを入れているときに、`jui viz relay install` も撃たないでください。両方あると、どのセッションでも jui-viz の channel が 2 本動きます。jsonui-cli 2.6.1 からは、それでもプロンプトはセッションを起動したときに名指した方へ届きますが、`jui viz doctor` は relay の行を NG（二重に入っている）とし、どちらか 1 つにするよう言います。プラグインを残し、余分な登録を外してください。プラグインが入っていれば、`jui viz doctor` もページも `jui viz relay install` を勧めなくなり、ページは `plugin:jui-viz@jsonui` での起動を案内します。"
+    },
+    "section_install_b14_text": {
+      "en": "`jui viz relay install` is only for where plugins are not available (see Answer permissions and questions from the browser). With the plugin alone, doctor's relay row reads OK  relay: permission relay: the plugin jui-viz@jsonui.",
+      "ja": "`jui viz relay install` は、プラグインを使えない環境のためだけのものです（「許可と質問にブラウザから答える」を参照）。プラグインだけなら、doctor の relay の行は OK  relay: permission relay: the plugin jui-viz@jsonui です。"
+    },
     "toc_row_install": {
       "en": "Install",
       "ja": "入れる"
@@ -16381,8 +16393,8 @@
       "ja": "プラグインを使わない環境"
     },
     "section_setup_b7_body": {
-      "en": "Register the relay with `jui viz relay install` and start with `server:jui-viz` instead of `plugin:jui-viz@jsonui`.",
-      "ja": "`jui viz relay install` で中継を登録し、`plugin:jui-viz@jsonui` の代わりに `server:jui-viz` で起動します。"
+      "en": "Register the relay with `jui viz relay install` and start with `server:jui-viz` instead of `plugin:jui-viz@jsonui`. Use it only there: with the plugin installed as well, each session runs two channels and `jui viz doctor` reports NG; `jui viz relay uninstall` removes the extra one.",
+      "ja": "`jui viz relay install` で中継を登録し、`plugin:jui-viz@jsonui` の代わりに `server:jui-viz` で起動します。使うのはその環境だけです。プラグインも入っていると、セッションごとに channel が 2 本になり、`jui viz doctor` が NG を出します。余分な方は `jui viz relay uninstall` で外せます。"
     },
     "section_setup_b8_text": {
       "en": "Always allow, and deny with a reason (the hooks)",
