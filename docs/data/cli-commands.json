@@ -4712,8 +4712,8 @@
       "command": "generate",
       "synopsis": "jsonui-test generate test screen|flow <name> | generate description screen|flow <name> <case> | generate branch-tests <screen>",
       "purpose": {
-        "en": "Scaffold test files. `generate test screen|flow <name>` writes a skeleton test file, `generate description screen|flow <name> <case>` writes the description JSON for one case, and `generate branch-tests <screen>` emits unit tests from the screen spec's branchContracts (see the branch tests guide); `--condition-controls` adds, for each row that names a harness condition away from its default, a control that runs the row with every condition at its default and never fails. `-p` picks the platform, `--path` the destination.",
-        "ja": "テストファイルの雛形を作る。`generate test screen|flow <name>` はテストファイルの骨組み、`generate description screen|flow <name> <case>` は 1 ケース分の description JSON、`generate branch-tests <screen>` は画面仕様の branchContracts からユニットテストを出力する（branch tests ガイド参照）。`--condition-controls` で、harness condition を既定値から外した行ごとに、全条件を既定値にして同じ行を走らせる、決して落ちない対照を足せる。`-p` でプラットフォーム、`--path` で出力先を指定。"
+        "en": "Scaffold test files. `generate test screen|flow <name>` writes a skeleton test file, `generate description screen|flow <name> <case>` writes the description JSON for one case, and `generate branch-tests <screen>` emits unit tests from the screen spec's branchContracts (see the branch tests guide); `--condition-controls` adds, for each row that names a harness condition away from its default, a control that runs the row with every condition at its default and never fails. `-p` picks the platform, `--path` the destination. For `generate branch-tests`, `--out-dir`, `--harness-dir`, `--package`, `--module` and `--condition-controls` fall back to `test.verify.<platform>` in jui.config.json when the flag is not given: flag, then `test.verify.<platform>`, then the default. A project without `test.verify` generates what it did before.",
+        "ja": "テストファイルの雛形を作る。`generate test screen|flow <name>` はテストファイルの骨組み、`generate description screen|flow <name> <case>` は 1 ケース分の description JSON、`generate branch-tests <screen>` は画面仕様の branchContracts からユニットテストを出力する（branch tests ガイド参照）。`--condition-controls` で、harness condition を既定値から外した行ごとに、全条件を既定値にして同じ行を走らせる、決して落ちない対照を足せる。`-p` でプラットフォーム、`--path` で出力先を指定。 `generate branch-tests` では、`--out-dir`・`--harness-dir`・`--package`・`--module`・`--condition-controls` を付けなかったとき、jui.config.json の `test.verify.<platform>` を読む: フラグ、次に `test.verify.<platform>`、最後に既定値。`test.verify` の無いプロジェクトは今までと同じものを生成する。"
       },
       "options": [],
       "examples": [],
@@ -4722,16 +4722,16 @@
         "jsonui-doc generate doc"
       ],
       "verifiedAgainst": {
-        "version": "1.8.119",
+        "version": "2.6.0",
         "columns": 80,
         "python": "3.12",
         "helpHash": "902838f6b8fcf49baa18e7bc25ff0b56f39b014fef0a2d3e548c09e9ebab4afb",
-        "cardHash": "4e865d5dff3cc8e63545ecd683e0c96724b84209eb52a21f103cc0a88f0961c1",
+        "cardHash": "add0a2df1b562318c475accfd3b2e2a6ad81520f3af7c097899f08d73e3d5051",
         "fieldHashes": {
           "binary": "3b2560767fdf",
           "command": "15e1cfa31b69",
           "synopsis": "0b42077c2706",
-          "purpose": "676dedfa302a",
+          "purpose": "59e9ea6ab45a",
           "options": "357b9e47f539",
           "examples": "2b8fdc789d3b",
           "seeAlso": "92515ad67a0c"
@@ -5260,8 +5260,8 @@
           "type": "flag",
           "default": "false",
           "description": {
-            "en": "Machine-readable output. Per platform it carries `totals` — units, contracted methods, statuses required and the uncovered and outside-required breakdowns, plus `na_endpoints` — and `floor`: what could not be evaluated when the block also has something uncovered.",
-            "ja": "機械可読の出力。プラットフォームごとに `totals`（units・contracted methods・statuses required・uncovered と outside required の内訳、`na_endpoints`）と、`floor`（答えていないものがあるブロックで、評価できなかったもの）を持つ。"
+            "en": "Machine-readable output. Per platform it carries `totals` — units, contracted methods, statuses required and the uncovered and outside-required breakdowns, plus `na_endpoints` — and `floor`: what could not be evaluated when the block also has something uncovered. Each screen also lists `statuses`: one entry per required status, with `method`, `op`, `route_method`, `route_path`, `status`, `state` (`covered`, `excluded`, …), `by` and `reason` for an exclusion, and the answering `branch`.",
+            "ja": "機械可読の出力。プラットフォームごとに `totals`（units・contracted methods・statuses required・uncovered と outside required の内訳、`na_endpoints`）と、`floor`（答えていないものがあるブロックで、評価できなかったもの）を持つ。各画面には `statuses` もある: 求められた status ごとに 1 件で、`method`・`op`・`route_method`・`route_path`・`status`・`state`（`covered`・`excluded` など）、除外なら `by` と `reason`、答えた行の `branch` を持つ。"
           }
         }
       ],
@@ -5277,20 +5277,336 @@
         "jsonui-doc validate spec"
       ],
       "verifiedAgainst": {
-        "version": "1.9.0",
+        "version": "2.6.0",
         "columns": 80,
         "python": "3.12",
         "helpHash": "4c234910f54bceb17563c797aaf672e4436034ec69ddd0a61349851aa335dfbb",
-        "cardHash": "03ae45892e75edf66015e8527034779d00d167263c99e4c083969334cdfb3324",
+        "cardHash": "3f97d9bfe2d34d7fb860ae7a10940ad39f9fc0bf866891383158f19c8925c881",
         "fieldHashes": {
           "binary": "3b2560767fdf",
           "command": "036d2917ec5d",
           "synopsis": "707c179b9122",
-          "purpose": "8e08597c408a",
-          "options": "d97b4c0e8684",
+          "purpose": "4661292202c9",
+          "options": "a83be58fe4ab",
           "examples": "0148bd19d067",
           "aliases": "98edafdd23a8",
           "seeAlso": "6c475f3b8393"
+        }
+      }
+    },
+    {
+      "binary": "jsonui-test",
+      "command": "verify run",
+      "synopsis": "jsonui-test verify run [SCREEN ...] [--platform web|android|ios] [--no-coverage] [--timeout SEC] [--lock-wait SEC] [--keep-temp] [--json]",
+      "purpose": {
+        "en": "Run from the app directory. Per screen and platform, runs the branch tests `generate branch-tests` wrote and the unit-contract tests the screen's `unitContracts` declare, with the platform's own test command (vitest, Gradle, xcodebuild) and coverage, and writes what ran against which inputs to `<screen>.<platform>.run.json` (`_app.<platform>.run.json` for the app contracts spec's unit tests). The generated files must be current first (`generate branch-tests --check`); a stale tree cannot start. Nothing is written into the project. Records go outside the project: `<base>/<store key>/`, where `<base>` is `$JSONUI_TEST_VERIFY_DIR` when it is an absolute path and `~/.local/state/jsonui-test/verify` otherwise, and the store key is 16 hex digits of the repository and the app directory (every worktree of one repository shares it). Platform settings come from `test.verify.<platform>` in jui.config.json. Exit per screen and platform, composed 2 > 1 > 3 > 0: 0 pass, 1 failed (a failed or missing row or unit case, or no result from the native command), 2 cannot start, 3 unmeasured (a skipped test, coverage not measured, inputs changed during the run, or a default platform with no `test.verify.<platform>`). SIGINT / SIGTERM / SIGHUP clean up and exit 128 + the signal, and the pair that was running writes no record.",
+        "ja": "アプリのディレクトリ（jui.config.json のある所）で流す。画面とプラットフォームごとに、`generate branch-tests` が書いた branch tests と、画面の `unitContracts` が宣言した unit 契約のテストを、そのプラットフォームの道具（vitest・Gradle・xcodebuild）でカバレッジ付きで流し、何をどの入力に対して流したかを `<screen>.<platform>.run.json` に書く（app contracts spec の unit テストは `_app.<platform>.run.json`）。先に生成物が最新である必要がある（`generate branch-tests --check`）。古い木では始められない。プロジェクトの中には何も書かない。記録はプロジェクトの外に書く: `<base>/<store key>/`。`<base>` は `$JSONUI_TEST_VERIFY_DIR`（絶対パスのとき）、それ以外は `~/.local/state/jsonui-test/verify`。store key はリポジトリとアプリのディレクトリから作る 16 桁の hex（同じリポジトリの worktree はどれも同じ場所を使う）。 プラットフォームの設定は jui.config.json の `test.verify.<platform>` から読む。exit は画面とプラットフォームごとで、2 > 1 > 3 > 0 の順に合成: 0 合格、1 失敗（落ちた・結果の無い行や unit ケース、またはネイティブのコマンドが結果を残さなかった）、2 始められない、3 測っていない（skip されたテスト、カバレッジを測らなかった、流している間に入力が変わった、`test.verify.<platform>` の無いプラットフォームを既定で選んだ）。SIGINT / SIGTERM / SIGHUP では片付けて 128 + シグナル番号で終わり、流していた組は記録を書かない。"
+      },
+      "options": [
+        {
+          "name": "SCREEN",
+          "type": "positional",
+          "default": "every screen that declares branchContracts or unitContracts, and _app",
+          "description": {
+            "en": "Screen ids, or `_app` for the app contracts spec's unit tests.",
+            "ja": "画面 id。app contracts spec の unit テストは `_app`。"
+          }
+        },
+        {
+          "name": "--platform",
+          "type": "enum (repeatable)",
+          "default": "platforms in jui.config.json",
+          "description": {
+            "en": "web, android or ios. Repeat it for more than one.",
+            "ja": "web / android / ios。複数なら繰り返す。"
+          }
+        },
+        {
+          "name": "--no-coverage",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Run without coverage. The record then says scope and unexecuted were not measured, and the exit is 3.",
+            "ja": "カバレッジなしで流す。記録は範囲と未実行を測っていないと書き、exit は 3。"
+          }
+        },
+        {
+          "name": "--timeout",
+          "type": "integer",
+          "default": "test.verify.<platform>.timeoutSec (web 600, Android 1800, iOS 3600)",
+          "description": {
+            "en": "Seconds one native command may take.",
+            "ja": "ネイティブのコマンド 1 回にかけてよい秒数。"
+          }
+        },
+        {
+          "name": "--lock-wait",
+          "type": "integer",
+          "default": "—",
+          "description": {
+            "en": "Seconds to wait for another verify on the same tree or simulator.",
+            "ja": "同じ木・同じシミュレーターで別の verify が動いているとき、待つ秒数。"
+          }
+        },
+        {
+          "name": "--keep-temp",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Keep the per-run temporary directory and print its path.",
+            "ja": "1 回分の一時ディレクトリを消さずに残し、パスを出す。"
+          }
+        },
+        {
+          "name": "--json",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Machine-readable output.",
+            "ja": "機械可読の出力。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": "bash",
+          "code": "# measured on a fixture (web); the store path prints expanded, shown here with ~\n$ jsonui-test verify run register --platform web\nverify run: store ~/.local/state/jsonui-test/verify/8162db453f43cb88\n[web] register: tests 14/14 passed, 0 failed, 0 missing; unit 4/4 passed, 0 failed, 0 missing; unexecuted 2 (+0 suppressed); hash 038318e; pass\n[web] register: wrote register.web.run.json\n[web] exit 0 (pass)\nverify run: exit 0\n\n# a generated file older than its spec — nothing runs\n$ jsonui-test verify run login --platform web\nverify run: [web] login: cannot start — generated tests are not current (1 drifted, 0 absent: web/tests/unit/generated/login.branches.test.ts) — run jsonui-test generate branch-tests login --platform web; if the files live elsewhere, set test.verify.web.generatedDir / harnessDir / package / module\n[web] exit 2 (cannot_start)"
+        }
+      ],
+      "aliases": [],
+      "seeAlso": [
+        "jsonui-test verify status",
+        "jsonui-test verify mutate",
+        "jsonui-test generate"
+      ],
+      "verifiedAgainst": {
+        "version": "2.6.0",
+        "columns": 80,
+        "python": "3.12",
+        "helpHash": "a858ce657cce976c405f29a0c96c2dfa380589d8ed30aca7bb7421db235cb329",
+        "cardHash": "9fc6d4ad075495b7b64ccbdc2ebca0b210d2aa94a3134fae2f47bd82312dc9a3",
+        "fieldHashes": {
+          "binary": "3b2560767fdf",
+          "command": "4683f3cb38bb",
+          "synopsis": "52905fbb7274",
+          "purpose": "18d05333df8a",
+          "options": "9922f9f393a1",
+          "examples": "36ab065f3cd5",
+          "aliases": "98edafdd23a8",
+          "seeAlso": "22b39d778639"
+        }
+      }
+    },
+    {
+      "binary": "jsonui-test",
+      "command": "verify status",
+      "synopsis": "jsonui-test verify status [SCREEN ...] [--platform web|android|ios] [--json]",
+      "purpose": {
+        "en": "Summarise the verify records against the current tree. Reads the records, the specs and the generated files and hashes the tree; runs nothing. One item is one branch test per platform or one unit case, and is `verified`, `ineffective` (a mutation went undetected), `unmeasured` (no record, a stale or unreadable record, a skipped test, a mutation not run or not applicable) or `broken` (no test in the generated file, failed, no result). An item is `verified` only once `verify mutate` has detected a bug in it: a passing `verify run` alone leaves it `unmeasured`. Branches in the implementation that no contract names are listed as `unspecified`. Exit 0 pass, 1 not verified (a broken or ineffective item, or an unsuppressed unspecified branch), 2 cannot start, 3 unmeasured; composed 2 > 1 > 3 > 0.",
+        "ja": "検証の記録を今の木と突き合わせてまとめる。記録・spec・生成物を読み、木のハッシュを取るだけで、何も流さない。1 項目はプラットフォームごとの branch test 1 本か unit ケース 1 つで、`verified`、`ineffective`（変異を見つけられなかった）、`unmeasured`（記録が無い・古い・読めない、skip されたテスト、変異を流していない・当てはまらない）、`broken`（生成ファイルにテストが無い、落ちた、結果が無い）のどれか。`verified` になるのは `verify mutate` がその項目でバグを見つけたときだけで、`verify run` が通っただけでは `unmeasured` のまま。どの契約にも出てこない実装の分岐は `unspecified` として並ぶ。exit は 0 合格、1 検証されていない（broken か ineffective の項目、または抑えていない unspecified の分岐）、2 始められない、3 測っていない。2 > 1 > 3 > 0 の順に合成。"
+      },
+      "options": [
+        {
+          "name": "SCREEN",
+          "type": "positional",
+          "default": "every screen with a contract, and _app",
+          "description": {
+            "en": "Screen ids, or `_app`.",
+            "ja": "画面 id、または `_app`。"
+          }
+        },
+        {
+          "name": "--platform",
+          "type": "enum (repeatable)",
+          "default": "platforms in jui.config.json",
+          "description": {
+            "en": "web, android or ios. Repeat it for more than one.",
+            "ja": "web / android / ios。複数なら繰り返す。"
+          }
+        },
+        {
+          "name": "--json",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Machine-readable output.",
+            "ja": "機械可読の出力。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": "bash",
+          "code": "# the same fixture, after verify run passed 14/14 and before verify mutate\n$ jsonui-test verify status register --platform web\n[web] register: run 2026-12-03T04:13:00Z hash 038318e fresh; mutation none\n[web] register: rows verified 0, ineffective 0, unmeasured 14, broken 0, excluded 1; unit verified 0, ineffective 0, unmeasured 4, broken 0; unspecified 2\n[web] register:   unmeasured onSubmit branch 1 (no mutation record)\n...\n[web] exit 1 (not_verified)\n\n# after verify mutate\n$ jsonui-test verify status register --platform web\n[web] register: run 2026-12-03T04:13:00Z hash 038318e fresh; mutation 2026-12-03T04:13:09Z fresh\n[web] register: rows verified 13, ineffective 1, unmeasured 0, broken 0, excluded 1; unit verified 4, ineffective 0, unmeasured 0, broken 0; unspecified 2\n[web] register:   ineffective onSubmit branch 3\n[web] register:   unspecified web/src/helpers/EmailNormalizer.ts:12 if-then in EmailNormalizer\n[web] register:   unspecified web/src/helpers/EmailNormalizer.ts:18 if-then in EmailNormalizer\n[web] exit 1 (not_verified)"
+        }
+      ],
+      "aliases": [],
+      "seeAlso": [
+        "jsonui-test verify run",
+        "jsonui-test verify mutate"
+      ],
+      "verifiedAgainst": {
+        "version": "2.6.0",
+        "columns": 80,
+        "python": "3.12",
+        "helpHash": "be92464b90fed79b6c9f61a3811b414923385a9db88218d3b88f63e215307424",
+        "cardHash": "83360825e3bf86a5e069623d61fd65f017206ef039b7da1e6cc3c71204eff222",
+        "fieldHashes": {
+          "binary": "3b2560767fdf",
+          "command": "b8d0e69eff04",
+          "synopsis": "3a6b3657ff18",
+          "purpose": "a8753e84e107",
+          "options": "a4ed2615875c",
+          "examples": "0817a5146562",
+          "aliases": "98edafdd23a8",
+          "seeAlso": "1a317a148b12"
+        }
+      }
+    },
+    {
+      "binary": "jsonui-test",
+      "command": "verify mutate",
+      "synopsis": "jsonui-test verify mutate [SCREEN ...] [--platform web|android|ios] [--method M] [--target T] [--budget MIN] [--screen-budget MIN] [--lock-wait SEC] [--rows-only] [--force] [--dry-run] [--keep-work] [--json]",
+      "purpose": {
+        "en": "Mutation-test the generated branch tests and the unit-contract tests, on web, Android and iOS. Run `verify run` first: each pair's run record is read, and a missing or stale one skips the pair and names the `verify run` command to run. It then inserts one small bug at a time into the code the tests reach (an early return that no longer returns, a negated condition, a swapped comparison or `&&` / `||`, a changed literal, a dropped state write, a dropped call), runs only the tests that reach it, and records for every row and unit case whether some bug made it fail, in `<screen>.<platform>.mutation.json` next to the run record. A mutant that only made a test time out does not count as detected. The working tree is never written: web runs vitest through a config kept outside the project, Android and iOS run in a throwaway copy (`test.verify.mutate.cloneRoot`) under `$JSONUI_TEST_VERIFY_WORK_DIR` or `~/.local/state/jsonui-test/verify-work`. Results of units whose code and tests did not change carry over to the next run. Time limits come from `test.verify.mutate`; a pair whose budget runs out is written with `complete: false` and continued next time. Exit 0 pass, 1 a row or unit case not detected, 2 cannot start or cannot go on (including: the tests did not pass with every mutant off), 3 unmeasured (a pair skipped, a row `unknown`); composed 2 > 1 > 3 > 0.",
+        "ja": "web・Android・iOS で、生成した branch tests と unit 契約のテストを変異テストにかける。先に `verify run` が要る: 組ごとの run の記録を読み、無いか古ければその組は飛ばして、流すべき `verify run` のコマンドを示す。そのうえで、テストが通るコードに小さなバグを 1 つずつ入れ（早期 return が return しない、条件の否定、比較や `&&` / `||` の入れ替え、リテラルの変更、状態への書き込みを落とす、呼び出しを落とす）、そこに届くテストだけを流し、行と unit ケースごとに、どれかのバグで落ちたか（見つけたか）を run の記録の隣の `<screen>.<platform>.mutation.json` に書く。テストを時間切れにしただけの変異は見つけたうちに数えない。作業木には書かない: web はプロジェクトの外に置いた vitest の config を通して流し、Android と iOS は `$JSONUI_TEST_VERIFY_WORK_DIR`（無ければ `~/.local/state/jsonui-test/verify-work`）の下の使い捨ての写し（`test.verify.mutate.cloneRoot`）で流す。コードとテストが変わっていない単位の結果は次の回に持ち越す。時間の上限は `test.verify.mutate` から読み、使い切った組は `complete: false` で書いて次の回に続ける。exit は 0 合格、1 見つからなかった行か unit ケースがある、2 始められない・続けられない（変異を全部外した状態でテストが通らなかったときを含む）、3 測っていない（飛ばした組、`unknown` の行）。2 > 1 > 3 > 0 の順に合成。"
+      },
+      "options": [
+        {
+          "name": "SCREEN",
+          "type": "positional",
+          "default": "every screen whose records are not up to date",
+          "description": {
+            "en": "Screen ids, or `_app`.",
+            "ja": "画面 id、または `_app`。"
+          }
+        },
+        {
+          "name": "--platform",
+          "type": "enum (repeatable)",
+          "default": "platforms in jui.config.json",
+          "description": {
+            "en": "web, android or ios. Repeat it for more than one.",
+            "ja": "web / android / ios。複数なら繰り返す。"
+          }
+        },
+        {
+          "name": "--method",
+          "type": "string",
+          "default": "—",
+          "description": {
+            "en": "Only this contracted method's rows (one screen).",
+            "ja": "この契約済みメソッドの行だけ（画面は 1 つ）。"
+          }
+        },
+        {
+          "name": "--target",
+          "type": "string",
+          "default": "—",
+          "description": {
+            "en": "Only this unit-contract target's cases (one screen or `_app`).",
+            "ja": "この unit 契約の target のケースだけ（画面 1 つか `_app`）。"
+          }
+        },
+        {
+          "name": "--budget",
+          "type": "number",
+          "default": "test.verify.mutate.budgetMinutes, else 60",
+          "description": {
+            "en": "Minutes for the whole run; 0 = no limit.",
+            "ja": "全体にかけてよい分数。0 は上限なし。"
+          }
+        },
+        {
+          "name": "--screen-budget",
+          "type": "number",
+          "default": "test.verify.mutate.screenBudgetMinutes (web 10, Android 20, iOS 30)",
+          "description": {
+            "en": "Minutes per screen and platform, for every platform; 0 = no limit.",
+            "ja": "画面とプラットフォーム 1 組あたりの分数（全プラットフォームに効く）。0 は上限なし。"
+          }
+        },
+        {
+          "name": "--lock-wait",
+          "type": "integer",
+          "default": "—",
+          "description": {
+            "en": "Seconds to wait for another verify on the same tree.",
+            "ja": "同じ木で別の verify が動いているとき、待つ秒数。"
+          }
+        },
+        {
+          "name": "--rows-only",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Stop once every row and case has a verdict.",
+            "ja": "すべての行とケースに判定が付いたら止める。"
+          }
+        },
+        {
+          "name": "--force",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Do not carry results over from the previous run (with --method / --target, only the chosen units start again).",
+            "ja": "前の回の結果を持ち越さない（--method / --target と一緒なら、選んだ単位だけやり直す）。"
+          }
+        },
+        {
+          "name": "--dry-run",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "List the mutants that would be made; run nothing.",
+            "ja": "作る変異を並べるだけで、何も流さない。"
+          }
+        },
+        {
+          "name": "--keep-work",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Keep the work directory and print its path.",
+            "ja": "作業ディレクトリを消さずに残し、パスを出す。"
+          }
+        },
+        {
+          "name": "--json",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Machine-readable output. A pair that was not written carries `reason` (`no-run-record`, `stale-run-record`, `budget`, `locked`, `baseline-diverged`, …).",
+            "ja": "機械可読の出力。書かなかった組には `reason`（`no-run-record`・`stale-run-record`・`budget`・`locked`・`baseline-diverged` など）が付く。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": "bash",
+          "code": "# the same fixture (web), after verify run; 3 min 08 s on this machine\n$ jsonui-test verify mutate register --platform web --dry-run\nverify mutate: register [web] planned — 45 mutants (0 skipped_equivalent) in 2 file(s)\nverify mutate: 1 pair(s) — 0 written, 0 cached, 0 skipped, 0 failed — exit 0\n\n$ jsonui-test verify mutate register --platform web\nverify mutate: register [web] 45 mutants (0 skipped_equivalent) in 2 file(s)\nverify mutate: register [web] baseline ok — 14/14 rows, 4/4 unit cases, 0.6 s\nverify mutate: register [web] closing baseline ok — 0.6 s\nverify mutate: register [web] onSubmit#3 not detected (6 mutants tried)\nverify mutate: register [web] rows 13/14 detected, unit 4/4 detected — killed 38, survived 7, no_coverage 0, timeout 0, build_error 0, skipped_equivalent 0 — complete\nverify mutate: register [web] wrote register.web.mutation.json\nverify mutate: 1 pair(s) — 1 written, 0 cached, 0 skipped, 0 failed — exit 1\n\n# nothing changed since — the result carries over\n$ jsonui-test verify mutate register --platform web\nverify mutate: register [web] cached — inputs 038318e, 14 rows, 4 unit cases\nverify mutate: 1 pair(s) — 0 written, 1 cached, 0 skipped, 0 failed — exit 1"
+        }
+      ],
+      "aliases": [],
+      "seeAlso": [
+        "jsonui-test verify run",
+        "jsonui-test verify status"
+      ],
+      "verifiedAgainst": {
+        "version": "2.6.0",
+        "columns": 80,
+        "python": "3.12",
+        "helpHash": "f9ce101ba8edeb563d5d99f3024f55b385729ed7fe11ae2deabfd5f733b48476",
+        "cardHash": "e72dcd5f5ea214c207faa10f035743e29de6b8c903cfe17743dfc9a5ad3eb9a8",
+        "fieldHashes": {
+          "binary": "3b2560767fdf",
+          "command": "7924393e20f2",
+          "synopsis": "78f1c3191536",
+          "purpose": "311e338bfef5",
+          "options": "5566a2d4f5ba",
+          "examples": "23da1b6b4f9a",
+          "aliases": "98edafdd23a8",
+          "seeAlso": "be8b15ad0cc7"
         }
       }
     },

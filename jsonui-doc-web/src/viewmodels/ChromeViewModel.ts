@@ -122,6 +122,7 @@ const NAV_CATALOG: ReadonlyArray<{
       { id: "branch-tests",            titleKey: "guides_branch_tests_title",            titleEn: "Branch tests",                url: "/guides/branch-tests" },
       { id: "contract-gaps",           titleKey: "guides_contract_gaps_title",           titleEn: "Contract gaps",               url: "/guides/contract-gaps" },
       { id: "unit-contracts",          titleKey: "guides_unit_contracts_title",          titleEn: "Unit contracts",              url: "/guides/unit-contracts" },
+      { id: "test-verification",       titleKey: "guides_test_verification_title",       titleEn: "Test verification records",   url: "/guides/test-verification" },
       { id: "initial-state",           titleKey: "guides_initial_state_title",           titleEn: "Initial state",               url: "/guides/initial-state" },
       { id: "writing-layouts",         titleKey: "guides_writing_layouts_title",         titleEn: "Writing layouts",             url: "/guides/writing-layouts" },
       { id: "screen-readers",          titleKey: "guides_screen_readers_title",          titleEn: "Screen readers",              url: "/guides/screen-readers" },

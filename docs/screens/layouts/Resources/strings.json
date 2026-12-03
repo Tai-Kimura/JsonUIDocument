@@ -3761,6 +3761,188 @@
       "ja": "限界"
     }
   },
+  "guides_test_verification": {
+    "breadcrumb": {
+      "en": "Guides",
+      "ja": "ガイド"
+    },
+    "title": {
+      "en": "Test verification records",
+      "ja": "テストの検証記録"
+    },
+    "lead": {
+      "en": "`jsonui-test verify` answers a question the generators cannot: do the branch tests and unit-contract tests actually run, pass, and catch a bug? `verify run` runs them with coverage and records the result, `verify mutate` plants one bug at a time and records which tests noticed, and `verify status` reads both records against the current tree. The records are written outside the project, so nothing lands in your diff. Settings live in `test.verify` in jui.config.json.",
+      "ja": "`jsonui-test verify` は、生成器には答えられない問いに答える: branch tests と unit 契約のテストは、本当に走って、通って、バグを見つけるのか。`verify run` はカバレッジ付きで流して結果を記録し、`verify mutate` はバグを 1 つずつ入れてどのテストが気づいたかを記録し、`verify status` は 2 つの記録を今の木と突き合わせる。記録はプロジェクトの外に書くので、差分には何も出ない。設定は jui.config.json の `test.verify` に書く。"
+    },
+    "read_time": {
+      "en": "12 min read",
+      "ja": "12 分で読めます"
+    },
+    "section_what_heading": {
+      "en": "Three commands, two records",
+      "ja": "3 つのコマンドと 2 つの記録"
+    },
+    "section_what_body": {
+      "en": "`generate branch-tests` and `generate unit-stubs` decide which tests exist, and their `--check` says the files match the spec. Neither says the tests were run, and neither says a test would fail if the code it covers were wrong. The verify commands add that, per screen and platform: `verify run` writes `<screen>.<platform>.run.json` (what ran, against which inputs, with which result and coverage), `verify mutate` writes `<screen>.<platform>.mutation.json` beside it (which rows and unit cases caught a planted bug), and `verify status` reads them, runs nothing, and tells you whether they still describe the tree in front of you. The order is fixed: run, then mutate, then status whenever you like.",
+      "ja": "`generate branch-tests` と `generate unit-stubs` はどのテストがあるべきかを決め、その `--check` はファイルが spec と合っていると言う。どちらも、テストを流したとは言わないし、テストが守っているコードが間違っていたらそのテストが落ちるとも言わない。verify のコマンドはそれを画面とプラットフォームごとに足す: `verify run` は `<screen>.<platform>.run.json`（何を、どの入力に対して流し、どんな結果とカバレッジだったか）を書き、`verify mutate` はその隣に `<screen>.<platform>.mutation.json`（どの行と unit ケースが、入れたバグに気づいたか）を書き、`verify status` はそれを読むだけで何も流さず、記録が目の前の木をまだ表しているかを言う。順番は決まっている: run、次に mutate、status はいつでも。"
+    },
+    "section_what_viewer": {
+      "en": "The record format is published as a schema (`schemas/verify-record.schema.json` in jsonui-test-runner, with sample vectors), and a viewer that reads these records exists.",
+      "ja": "記録の形はスキーマとして公開されている（jsonui-test-runner の `schemas/verify-record.schema.json` とサンプル）。この記録を読むビューアもある。"
+    },
+    "section_run_heading": {
+      "en": "verify run",
+      "ja": "verify run"
+    },
+    "section_run_body": {
+      "en": "Run it from the app directory, the one holding jui.config.json. With no screen named, it takes every screen that declares `branchContracts` or `unitContracts`, plus `_app` for the unit tests the app contracts spec declares; with no `--platform`, every platform in the config. Each pair runs the platform's own command — vitest on web, Gradle on Android, xcodebuild on iOS — with coverage, then writes its record. Before anything runs, the generated files must be current: a branch test file older than its spec stops the pair with exit 2 and the command to regenerate it, because a record of stale tests would describe code nobody has.",
+      "ja": "アプリのディレクトリ（jui.config.json のある所）で流す。画面を指定しなければ、`branchContracts` か `unitContracts` を宣言しているすべての画面と、app contracts spec が宣言した unit テストの `_app` を流す。`--platform` を付けなければ config のすべてのプラットフォーム。組ごとに、そのプラットフォームの道具 — web は vitest、Android は Gradle、iOS は xcodebuild — をカバレッジ付きで流し、記録を書く。流す前に生成物が最新である必要がある: spec より古い branch test のファイルがあると、その組は exit 2 で止まり、作り直すコマンドを示す。古いテストの記録は、誰も持っていないコードについての記録になるから。"
+    },
+    "section_run_store": {
+      "en": "Nothing is written into the project. Records go to `<base>/<store key>/`, where `<base>` is `$JSONUI_TEST_VERIFY_DIR` when it is set to an absolute path and `~/.local/state/jsonui-test/verify` otherwise; the store key is 16 hex digits made from the repository and the app directory, so every worktree of one repository shares the same records. Temporary files and locks sit beside it. Measured on the fixture below: after `verify run` and a full `verify mutate`, `git status` in the project listed nothing the tool had written.",
+      "ja": "プロジェクトの中には何も書かない。記録は `<base>/<store key>/` に書く。`<base>` は `$JSONUI_TEST_VERIFY_DIR`（絶対パスが入っているとき）、それ以外は `~/.local/state/jsonui-test/verify`。store key はリポジトリとアプリのディレクトリから作る 16 桁の hex なので、同じリポジトリの worktree はどれも同じ記録を共有する。一時ファイルとロックもその隣に置く。下のフィクスチャで測った: `verify run` と `verify mutate` を最後まで流したあと、プロジェクトの `git status` にツールが書いたものは 1 つも出なかった。"
+    },
+    "section_status_heading": {
+      "en": "verify status",
+      "ja": "verify status"
+    },
+    "section_status_body": {
+      "en": "`verify status` reads the records, the specs and the generated files, hashes the current tree, and runs nothing. Each item — one branch test per platform, or one unit case — gets one of four states: `verified`, `ineffective` (a planted bug went unnoticed), `unmeasured` (no record, a stale or unreadable one, a skipped test, a mutation not run) or `broken` (no test in the generated file, a failure, no result). Branches the coverage run found in the implementation that no contract names are listed as `unspecified`.",
+      "ja": "`verify status` は記録・spec・生成物を読み、今の木のハッシュを取るだけで、何も流さない。1 項目 — プラットフォームごとの branch test 1 本、または unit ケース 1 つ — は 4 つの状態のどれかになる: `verified`、`ineffective`（入れたバグに気づかなかった）、`unmeasured`（記録が無い・古い・読めない、skip されたテスト、変異を流していない）、`broken`（生成ファイルにテストが無い、落ちた、結果が無い）。カバレッジの実行で見つかった実装の分岐のうち、どの契約にも出てこないものは `unspecified` として並ぶ。"
+    },
+    "section_status_pass": {
+      "en": "A passing `verify run` does not make anything `verified`. Measured: with 14 of 14 rows and 4 of 4 unit cases passing, `verify status` reported every one of them `unmeasured` (no mutation record) and exited 1. Passing says the test agrees with today's code; only `verify mutate` says it would disagree with wrong code.",
+      "ja": "`verify run` が通っても、何も `verified` にはならない。測った: 14 行中 14 行、unit 4 ケース中 4 ケースが通った状態で、`verify status` はすべてを `unmeasured`（変異の記録が無い）と報告し、exit 1 だった。通るというのは、テストが今日のコードと合っているということ。間違ったコードと食い違うと言えるのは `verify mutate` だけ。"
+    },
+    "section_mutate_heading": {
+      "en": "verify mutate",
+      "ja": "verify mutate"
+    },
+    "section_mutate_body": {
+      "en": "`verify mutate` reads each pair's run record first and skips the pair, naming the `verify run` command to run, when the record is missing or stale. It then inserts one small bug at a time into the code the tests reach — an early return that no longer returns, a negated condition, a swapped comparison or `&&` / `||`, a changed literal, a dropped state write, a dropped call — runs only the tests that reach it, and records per row and unit case whether some bug made it fail. Per row it tries the bugs only that row reaches first and stops at the first one it catches. A bug that only made a test time out does not count as caught.",
+      "ja": "`verify mutate` はまず組ごとに run の記録を読み、無いか古ければその組を飛ばして、流すべき `verify run` のコマンドを示す。そのうえで、テストが届くコードに小さなバグを 1 つずつ入れ — 早期 return が return しない、条件の否定、比較や `&&` / `||` の入れ替え、リテラルの変更、状態への書き込みを落とす、呼び出しを落とす — そこに届くテストだけを流し、行と unit ケースごとに、どれかのバグで落ちたかを記録する。行ごとに、その行だけが届くバグから先に試し、最初に捕まえたところで止める。テストを時間切れにしただけのバグは、捕まえたうちに数えない。"
+    },
+    "section_mutate_tree": {
+      "en": "Your working tree is never written. On web, vitest runs through a config kept outside the project that serves the changed sources; on Android and iOS the tool works in a throwaway copy of the project (`test.verify.mutate.cloneRoot`) under `$JSONUI_TEST_VERIFY_WORK_DIR` or `~/.local/state/jsonui-test/verify-work`. Before and after the mutants it runs the tests with every bug off; if they do not pass then, the pair stops with exit 2 rather than blaming the tests. Results for units whose code and tests did not change carry over to the next run (`--force` starts again), and `--dry-run` lists the mutants without running anything.",
+      "ja": "作業木には書かない。web は、変えたソースを差し出す vitest の config をプロジェクトの外に置いて流す。Android と iOS は、`$JSONUI_TEST_VERIFY_WORK_DIR`（無ければ `~/.local/state/jsonui-test/verify-work`）の下に作るプロジェクトの使い捨ての写し（`test.verify.mutate.cloneRoot`）で流す。変異の前と後に、バグを全部外した状態でテストを流し、そこで通らなければ、テストのせいにせず exit 2 で止まる。コードとテストが変わっていない単位の結果は次の回に持ち越し（`--force` でやり直す）、`--dry-run` は何も流さずに作る変異を並べる。"
+    },
+    "section_config_heading": {
+      "en": "test.verify in jui.config.json",
+      "ja": "jui.config.json の test.verify"
+    },
+    "section_config_body": {
+      "en": "One object per platform under `test.verify`, plus `test.verify.mutate`. A key the tool does not know is an error, except keys starting with `_`, which are notes. Paths are relative to the app directory, except `sourceRoots` and the per-platform result paths, which are relative to `cwd`. Every platform: `cwd` (where the native command runs; default `platforms.<p>.root`), `generatedDir` and `harnessDir` (the same values as `generate branch-tests --out-dir` / `--harness-dir`), `conditionControls`, `sourceRoots` (where implementation files are looked for), `timeoutSec` (web 600, Android 1800, iOS 3600) and `methodExtents` (Android / iOS: the function a contract key stands for when it is not a function name).",
+      "ja": "`test.verify` の下にプラットフォームごとのオブジェクトを 1 つずつと、`test.verify.mutate`。知らない鍵はエラーになる（`_` で始まる鍵はメモとして許される）。パスはアプリのディレクトリからの相対で、`sourceRoots` とプラットフォームごとの結果のパスだけは `cwd` からの相対。全プラットフォーム共通: `cwd`（ネイティブのコマンドを流す場所。既定は `platforms.<p>.root`）、`generatedDir` と `harnessDir`（`generate branch-tests --out-dir` / `--harness-dir` と同じ値）、`conditionControls`、`sourceRoots`（実装ファイルを探す場所）、`timeoutSec`（web 600、Android 1800、iOS 3600）、`methodExtents`（Android / iOS: 関数名でない契約の鍵がどの関数を指すか）。"
+    },
+    "section_config_platform": {
+      "en": "Per platform. Web: `vitestArgs` and `coverageInclude` (default `src/**/*.ts`, `src/**/*.tsx`). Android: `task` and `package` are required (the unit-test task, such as `:app:testDebugUnitTest`, and the generated tests' Kotlin package), plus `resultsDir`, `jacoco.exec`, `jacoco.classDirs` and `gradleArgs`; the Gradle daemon is used as usual and never stopped. iOS: `scheme`, `testTarget`, `module` and `destination` (`{\"udid\": …}` or `{\"name\": …}`; `JSONUI_TEST_VERIFY_IOS_UDID` wins) are required, plus `project` or `workspace` (neither means a Swift package) and `xcodebuildArgs`.",
+      "ja": "プラットフォームごと。web: `vitestArgs` と `coverageInclude`（既定は `src/**/*.ts`・`src/**/*.tsx`）。Android: `task` と `package` が必須（`:app:testDebugUnitTest` のような unit テストのタスクと、生成テストの Kotlin パッケージ）。ほかに `resultsDir`・`jacoco.exec`・`jacoco.classDirs`・`gradleArgs`。Gradle のデーモンはふだんどおり使い、止めない。iOS: `scheme`・`testTarget`・`module`・`destination`（`{\"udid\": …}` か `{\"name\": …}`。`JSONUI_TEST_VERIFY_IOS_UDID` が優先）が必須。ほかに `project` か `workspace`（どちらも無ければ Swift パッケージ）と `xcodebuildArgs`。"
+    },
+    "section_config_mutate": {
+      "en": "`test.verify.mutate` is all optional: `budgetMinutes` (the whole run; default 60, 0 = no limit), `screenBudgetMinutes` (per screen and platform; default web 10, Android 20, iOS 30), `cloneRoot` (the directory copied for Android / iOS; it may reach above the app with `..` but not outside the repository) and `cloneExclude` (names left out of the copy, on top of the built-in list of `.git`, build outputs and `DerivedData`). When a budget runs out the pair is written with `complete: false`, undecided rows stay `unknown`, and the next run continues it.",
+      "ja": "`test.verify.mutate` はすべて省略できる: `budgetMinutes`（全体。既定 60、0 は上限なし）、`screenBudgetMinutes`（画面とプラットフォーム 1 組あたり。既定は web 10・Android 20・iOS 30）、`cloneRoot`（Android / iOS で写すディレクトリ。`..` でアプリより上には行けるが、リポジトリの外には出られない）、`cloneExclude`（写しから外す名前。`.git`・ビルドの出力・`DerivedData` などの組み込みの一覧に足される）。上限を使い切ると、その組は `complete: false` で書かれ、決まっていない行は `unknown` のまま残り、次の回に続きから流す。"
+    },
+    "section_generate_heading": {
+      "en": "generate branch-tests reads the same settings",
+      "ja": "generate branch-tests も同じ設定を読む"
+    },
+    "section_generate_body": {
+      "en": "This is the one change existing projects can see. When `generate branch-tests` is run without `--out-dir`, `--harness-dir`, `--package`, `--module` or `--condition-controls`, it now reads the value from `test.verify.<platform>` before falling back to the default: flag, then config, then default. A project without `test.verify` generates exactly what it did before. Measured: with `test.verify.web.generatedDir` pointing at a different directory, a bare `generate branch-tests` wrote there, and the same command with `--out-dir` wrote where the flag said.",
+      "ja": "既存のプロジェクトに見える変更はここ 1 つ。`generate branch-tests` を `--out-dir`・`--harness-dir`・`--package`・`--module`・`--condition-controls` なしで流すと、既定値の前に `test.verify.<platform>` の値を読むようになった: フラグ、次に config、最後に既定値。`test.verify` の無いプロジェクトは今までとまったく同じものを生成する。測った: `test.verify.web.generatedDir` を別のディレクトリに向けると、フラグなしの `generate branch-tests` はそこに書き、同じコマンドに `--out-dir` を付けるとフラグの場所に書いた。"
+    },
+    "section_generate_scripts": {
+      "en": "`verify run` and `verify status` take none of those flags; they read the config only. So a script that generates with flags the config does not repeat makes `verify run` report the generated files as missing. Move the values into `test.verify` and drop the flags, and both commands agree on where the files are.",
+      "ja": "`verify run` と `verify status` はこれらのフラグを受け取らず、config だけを読む。だから、config に書いていない値をフラグで渡して生成するスクリプトがあると、`verify run` は生成物が無いと報告する。値を `test.verify` に移してフラグを外せば、2 つのコマンドがファイルの場所について同じ答えを持つ。"
+    },
+    "section_exit_heading": {
+      "en": "Exit codes",
+      "ja": "終了コード"
+    },
+    "section_exit_body": {
+      "en": "All three compose per screen and platform the way `contracts coverage` does: 2 > 1 > 3 > 0, so one pair that cannot start outranks any number that passed. 0 is pass. 2 is cannot start — wrong config, no such screen, generated files not current, a tool or simulator missing, a lock held by another verify. 1 is the bad news: for `verify run`, a test failed or left no result; for `verify status`, an item is `broken` or `ineffective`, or an unspecified branch is not suppressed; for `verify mutate`, a row or unit case caught none of its bugs. 3 is unmeasured — a skipped test, coverage not measured, a missing or stale record, a budget that ran out — and it is deliberately not 0.",
+      "ja": "3 つとも、`contracts coverage` と同じく画面とプラットフォームごとに 2 > 1 > 3 > 0 の順で合成する。始められない組が 1 つあれば、通った組がいくつあってもそちらが勝つ。0 は合格。2 は始められない — config の誤り、画面が無い、生成物が最新でない、道具やシミュレーターが無い、別の verify がロックを持っている。1 は悪い知らせ: `verify run` ではテストが落ちたか結果を残さなかった、`verify status` では `broken` か `ineffective` の項目があるか、抑えていない unspecified の分岐がある、`verify mutate` ではどのバグも捕まえなかった行か unit ケースがある。3 は測っていない — skip されたテスト、測らなかったカバレッジ、無いか古い記録、使い切った時間 — で、わざと 0 にしていない。"
+    },
+    "section_exit_signal": {
+      "en": "An interrupted `verify run` (SIGINT, SIGTERM, SIGHUP) cleans up and exits 128 plus the signal number — 130, 143, 129 — and the pair it was running writes no record, so a half-finished run cannot be read as a result.",
+      "ja": "割り込まれた `verify run`（SIGINT・SIGTERM・SIGHUP）は片付けてから 128 + シグナル番号 — 130・143・129 — で終わり、流していた組は記録を書かない。途中で止まった実行が結果として読まれることはない。"
+    },
+    "section_limits_heading": {
+      "en": "What this page did and did not measure",
+      "ja": "このページが測ったこと、測っていないこと"
+    },
+    "section_limits_body": {
+      "en": "Every output quoted here comes from one web fixture run at jsonui-cli 2.6.0: one screen with 14 branch rows and 4 unit cases, where `verify mutate` made 45 mutants and one row caught none of its six. Android and iOS were not run for this page; what it says about them is the tool's documented behaviour, not a measurement. A `verified` item means some planted bug made that test fail — not that the test checks everything the row promises, and not that bugs of a kind the tool does not plant would be caught. And the records live on the machine that made them: they are not committed, so a teammate or CI sees them only by running the commands.",
+      "ja": "ここに引いた出力はすべて、jsonui-cli 2.6.0 で流した web のフィクスチャ 1 つから取った: branch の行 14 本と unit ケース 4 つの画面 1 つで、`verify mutate` は変異を 45 個作り、1 行は 6 個のどれも捕まえなかった。Android と iOS はこのページのためには流していない。そちらについて書いたことはツールが文書にしている振る舞いで、測ったものではない。`verified` は、入れたバグのどれかでそのテストが落ちたという意味で、行が約束することをテストが全部確かめているという意味ではないし、ツールが入れない種類のバグを捕まえるという意味でもない。そして記録は作ったマシンに残る: commit されないので、チームの人や CI が見るには、そこでコマンドを流すしかない。"
+    },
+    "next_heading": {
+      "en": "Keep going",
+      "ja": "次に進む"
+    },
+    "next_tests_title": {
+      "en": "Branch tests",
+      "ja": "分岐テスト生成"
+    },
+    "next_tests_description": {
+      "en": "Where the tests `verify run` runs come from.",
+      "ja": "`verify run` が流すテストの出どころ。"
+    },
+    "next_unit_title": {
+      "en": "Unit contracts",
+      "ja": "ユニットテスト契約"
+    },
+    "next_unit_description": {
+      "en": "The unit cases a screen declares, and their stubs.",
+      "ja": "画面が宣言する unit ケースと、その雛形。"
+    },
+    "next_gaps_title": {
+      "en": "Contract gaps",
+      "ja": "契約ギャップ検出"
+    },
+    "next_gaps_description": {
+      "en": "Which API statuses the contracts answer, and which they do not.",
+      "ja": "契約がどの API status に答え、どれに答えていないか。"
+    },
+    "footer_copyright": {
+      "en": "© 2026 JsonUI",
+      "ja": "© 2026 JsonUI"
+    },
+    "toc_title": {
+      "en": "On this page",
+      "ja": "このページの内容"
+    },
+    "toc_row_what": {
+      "en": "Three commands, two records",
+      "ja": "3 つのコマンドと 2 つの記録"
+    },
+    "toc_row_run": {
+      "en": "verify run",
+      "ja": "verify run"
+    },
+    "toc_row_status": {
+      "en": "verify status",
+      "ja": "verify status"
+    },
+    "toc_row_mutate": {
+      "en": "verify mutate",
+      "ja": "verify mutate"
+    },
+    "toc_row_config": {
+      "en": "test.verify",
+      "ja": "test.verify"
+    },
+    "toc_row_generate": {
+      "en": "generate branch-tests",
+      "ja": "generate branch-tests"
+    },
+    "toc_row_exit": {
+      "en": "Exit codes",
+      "ja": "終了コード"
+    },
+    "toc_row_limits": {
+      "en": "Measured / not measured",
+      "ja": "測ったこと・測っていないこと"
+    }
+  },
   "guides_branch_contracts": {
     "breadcrumb": {
       "en": "Guides",
@@ -8500,6 +8682,10 @@
       "en": "• Media & pregrant: media files for `addMedia` live in `test.mediaDir` (default `tests/media`; reference them by basename) — the install step ships them to the iOS target's `media/` folder. `jsonui-test pregrant` walks your tests and prepares the device before the run. On iOS it pre-grants the simulator photo permission (`photos-add`) for every reachable `addMedia` step, so no permission dialog interrupts the run. It also has an Android arm: it collects every `deny` under `launch.permissions` (`unset` is not collected) and revokes those permissions on the app before the instrumentation starts. Both arms run by default and each prints its own count; `--platform ios|android` limits the run to one, and `--app-id` / `--serial` name the Android package and device (defaults: `test.install.android.applicationId` and the single connected device). When the app is not installed on the device it refuses rather than guesses.",
       "ja": "• Media と pregrant: `addMedia` 用のメディアは `test.mediaDir`（既定 `tests/media`、参照は basename）に置きます — install ステップが iOS ターゲットの `media/` へ同送します。`jsonui-test pregrant` は tests を走査し、ラン前にデバイスを整えます。iOS では到達可能な `addMedia` ステップに対してシミュレータの写真権限（`photos-add`）を事前付与するので、実行中に権限ダイアログが割り込みません。Android アームもあり、`launch.permissions` の `deny` を集めて（`unset` は集めません）instrumentation が始まる前にアプリからその権限を revoke します。既定では両アームが走り、それぞれ自分の件数を印字します。`--platform ios|android` で片方に限定、`--app-id` / `--serial` で Android のパッケージとデバイスを指定（既定は `test.install.android.applicationId` と、接続中の唯一のデバイス）。アプリがデバイスに入っていなければ推測せずに拒否します。"
     },
+    "section_cli_bullet_verify": {
+      "en": "• Verify: `jsonui-test verify run` runs a screen's branch tests and unit-contract tests with coverage and records the result; `verify mutate` plants one bug at a time and records which tests noticed; `verify status` reads both records against the current tree. Records are written outside the project; settings live in `test.verify` in jui.config.json. See the Test verification records guide.",
+      "ja": "• Verify: `jsonui-test verify run` は画面の branch tests と unit 契約のテストをカバレッジ付きで流して結果を記録し、`verify mutate` はバグを 1 つずつ入れてどのテストが気づいたかを記録し、`verify status` は 2 つの記録を今の木と突き合わせる。記録はプロジェクトの外に書く。設定は jui.config.json の `test.verify`。テストの検証記録ガイド参照。"
+    },
     "section_cli_bullet_screens": {
       "en": "• Screen names: every step's `screen` must resolve to a layout classified as a screen (`jui screens` prints the classification; `--json` adds `derivedScreens`, the complete set to audit) or to an id declared in `jui.config.json` under `test.appOwnedScreens` for hand-written pages. Violations are validator errors, so they stop the install — pass `--no-install` when you only want to inspect.",
       "ja": "• 画面名: 各 step の `screen` は、画面に分類されたレイアウト（分類は `jui screens` で確認。`--json` なら監査対象の全件が `derivedScreens` に出ます）か、手書きページ用に `jui.config.json` の `test.appOwnedScreens` で宣言した ID に解決される必要があります。違反は validator の error なのでインストールが止まります — 確認だけなら `--no-install` を付けてください。"
@@ -10427,8 +10613,8 @@
       "ja": "テストツール系コマンド (2026-07 追加)"
     },
     "section_test_tools_body": {
-      "en": "The `jsonui-test` CLI ships inside jsonui-cli. `jsonui-test validate <files/dirs>` schema-checks screen / flow tests + descriptions (exit 0 = pass, 1 = schema violation); when `jui.config.json` carries a `test.install` block, a passing validate also flatten-installs the tests into the platform test dirs — success-gated (broken tests are never distributed), full-sync (stale files removed first), and a screen-name collision aborts with exit 1. `--no-install` skips the install; `--config` selects the config file; no `test.install` block ⇒ validate-only. `jsonui-test generate test screen|flow <name>` and `generate description screen|flow <name> <case>` scaffold files. `jsonui-test report <results…> --format junit|html -o <out>` turns the drivers' results JSON (results.schema.json) into JUnit / HTML for CI. `jsonui-test mock generate` writes OpenAPI mocks into `<mockDir>/generated/` (`--check` compares scenario bodies against the schema for their status code; `--update-default` refreshes only the default body) and `mock serve` runs the local mock server, validating request bodies and query parameters against the contract as it goes — see the API Mock guide. `jsonui-test artifacts pull` collects run evidence — iOS xcresult attachments, Android on-device files, and web Playwright videos / traces / screenshots — into `tests/artifacts/<platform>/<stamp>/` with a `latest` symlink (`--platform ios|android|web`; `artifacts status` shows the resolved config; `mock serve --artifacts` auto-pulls after each run-target; configured via `test.artifacts` in jui.config.json). `jsonui-test pregrant` prepares the device before a run: the iOS arm grants `photos-add` to the UITest runner for every reachable `addMedia` step, and the Android arm revokes every `deny` under `launch.permissions` on the app before the instrumentation starts — the baseline that the driver's `deny` assertion checks against (`--platform ios|android` limits it to one arm). Eight of these are also exposed over MCP as Group F; the long-running `mock serve` and `pregrant` stay CLI-only.",
-      "ja": "`jsonui-test` CLI は jsonui-cli に同梱されています。`jsonui-test validate <files/dirs>` は screen / flow テストと description をスキーマ検証します (exit 0 = 成功、1 = schema 違反)。`jui.config.json` に `test.install` があると、検証成功時に各プラットフォームのテスト dir へ flatten-install もします — 成功ゲート (壊れたテストは配布しない)、full-sync (先に stale ファイルを除去)、画面名の衝突は exit 1 で中断。`--no-install` で配布を skip、`--config` で config を指定、`test.install` なし ⇒ 検証のみ。`jsonui-test generate test screen|flow <name>` と `generate description screen|flow <name> <case>` でファイルを scaffold。`jsonui-test report <results…> --format junit|html -o <out>` はドライバの結果 JSON (results.schema.json) を JUnit / HTML に変換 (CI 用)。`jsonui-test mock generate` は OpenAPI モックを `<mockDir>/generated/` に書き出し（`--check` は各シナリオの本文をステータスコード対応のスキーマと比較、`--update-default` は default の本文だけを更新）、`mock serve` はローカルのモックサーバを起動してリクエストボディとクエリパラメータを契約に突き合わせます — 詳細は API Mock ガイド参照。`jsonui-test artifacts pull` は実行証跡 — iOS の xcresult 添付、Android のデバイス上ファイル、web の Playwright 録画 / trace / スクリーンショット — を `tests/artifacts/<platform>/<stamp>/` に回収し `latest` symlink を更新 (`--platform ios|android|web`。`artifacts status` で解決済み設定を表示、`mock serve --artifacts` で run-target ごとに自動 pull、設定は jui.config.json の `test.artifacts`)。`jsonui-test pregrant` はラン前にデバイスを整えます: iOS アームは到達可能な `addMedia` ステップのために UITest ランナーへ `photos-add` を付与し、Android アームは `launch.permissions` の `deny` を instrumentation が始まる前にアプリから revoke します — driver の `deny` assert が照合する基線です (`--platform ios|android` で片方に限定)。うち 8 つは MCP の Group F としても公開されます (常駐する `mock serve` と `pregrant` は CLI 専用)。"
+      "en": "The `jsonui-test` CLI ships inside jsonui-cli. `jsonui-test validate <files/dirs>` schema-checks screen / flow tests + descriptions (exit 0 = pass, 1 = schema violation); when `jui.config.json` carries a `test.install` block, a passing validate also flatten-installs the tests into the platform test dirs — success-gated (broken tests are never distributed), full-sync (stale files removed first), and a screen-name collision aborts with exit 1. `--no-install` skips the install; `--config` selects the config file; no `test.install` block ⇒ validate-only. `jsonui-test generate test screen|flow <name>` and `generate description screen|flow <name> <case>` scaffold files. `jsonui-test report <results…> --format junit|html -o <out>` turns the drivers' results JSON (results.schema.json) into JUnit / HTML for CI. `jsonui-test mock generate` writes OpenAPI mocks into `<mockDir>/generated/` (`--check` compares scenario bodies against the schema for their status code; `--update-default` refreshes only the default body) and `mock serve` runs the local mock server, validating request bodies and query parameters against the contract as it goes — see the API Mock guide. `jsonui-test artifacts pull` collects run evidence — iOS xcresult attachments, Android on-device files, and web Playwright videos / traces / screenshots — into `tests/artifacts/<platform>/<stamp>/` with a `latest` symlink (`--platform ios|android|web`; `artifacts status` shows the resolved config; `mock serve --artifacts` auto-pulls after each run-target; configured via `test.artifacts` in jui.config.json). `jsonui-test pregrant` prepares the device before a run: the iOS arm grants `photos-add` to the UITest runner for every reachable `addMedia` step, and the Android arm revokes every `deny` under `launch.permissions` on the app before the instrumentation starts — the baseline that the driver's `deny` assertion checks against (`--platform ios|android` limits it to one arm). `jsonui-test verify run` runs a screen's branch tests and unit-contract tests with coverage and records the result outside the project, `verify mutate` mutation-tests them, and `verify status` reads the records against the current tree (settings in `test.verify`). Eight of these are also exposed over MCP as Group F; the long-running `mock serve` and `pregrant`, and the three `verify` commands, stay CLI-only.",
+      "ja": "`jsonui-test` CLI は jsonui-cli に同梱されています。`jsonui-test validate <files/dirs>` は screen / flow テストと description をスキーマ検証します (exit 0 = 成功、1 = schema 違反)。`jui.config.json` に `test.install` があると、検証成功時に各プラットフォームのテスト dir へ flatten-install もします — 成功ゲート (壊れたテストは配布しない)、full-sync (先に stale ファイルを除去)、画面名の衝突は exit 1 で中断。`--no-install` で配布を skip、`--config` で config を指定、`test.install` なし ⇒ 検証のみ。`jsonui-test generate test screen|flow <name>` と `generate description screen|flow <name> <case>` でファイルを scaffold。`jsonui-test report <results…> --format junit|html -o <out>` はドライバの結果 JSON (results.schema.json) を JUnit / HTML に変換 (CI 用)。`jsonui-test mock generate` は OpenAPI モックを `<mockDir>/generated/` に書き出し（`--check` は各シナリオの本文をステータスコード対応のスキーマと比較、`--update-default` は default の本文だけを更新）、`mock serve` はローカルのモックサーバを起動してリクエストボディとクエリパラメータを契約に突き合わせます — 詳細は API Mock ガイド参照。`jsonui-test artifacts pull` は実行証跡 — iOS の xcresult 添付、Android のデバイス上ファイル、web の Playwright 録画 / trace / スクリーンショット — を `tests/artifacts/<platform>/<stamp>/` に回収し `latest` symlink を更新 (`--platform ios|android|web`。`artifacts status` で解決済み設定を表示、`mock serve --artifacts` で run-target ごとに自動 pull、設定は jui.config.json の `test.artifacts`)。`jsonui-test pregrant` はラン前にデバイスを整えます: iOS アームは到達可能な `addMedia` ステップのために UITest ランナーへ `photos-add` を付与し、Android アームは `launch.permissions` の `deny` を instrumentation が始まる前にアプリから revoke します — driver の `deny` assert が照合する基線です (`--platform ios|android` で片方に限定)。`jsonui-test verify run` は画面の branch tests と unit 契約のテストをカバレッジ付きで流して結果をプロジェクトの外に記録し、`verify mutate` はそれを変異テストにかけ、`verify status` は記録を今の木と突き合わせます (設定は `test.verify`)。うち 8 つは MCP の Group F としても公開されます (常駐する `mock serve` と `pregrant`、それに 3 つの `verify` は CLI 専用)。"
     },
     "toc_row_ssot": {
       "en": "SSoT commands",
