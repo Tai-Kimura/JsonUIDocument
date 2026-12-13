@@ -730,20 +730,20 @@
     "ja": "日付ピッカーの見た目。"
   },
   "dateStringFormat": {
-    "en": "Date string format.",
-    "ja": "日付フォーマット（iOS の `DateFormatter` 構文）。"
+    "en": "The label's date pattern. It shapes only the text shown; the value keeps the mode's fixed shape.",
+    "ja": "ラベルの日付の形。表示する文字だけを決め、値はモードで決まった形のまま。"
   },
   "minimumDate": {
-    "en": "Minimum date (yyyy-MM-dd format, binding supported).",
-    "ja": "選択可能な最小日付（`yyyy-MM-dd` 形式、binding 可）。"
+    "en": "Earliest selectable value (binding supported), in the mode's shape (\"yyyy-MM-dd\", \"HH:mm\" or \"yyyy-MM-dd HH:mm\"), or else in dateStringFormat.",
+    "ja": "選べる最も早い値（binding 可）。モードの形（\"yyyy-MM-dd\"、\"HH:mm\"、\"yyyy-MM-dd HH:mm\"）、読めなければ dateStringFormat で読む。"
   },
   "maximumDate": {
-    "en": "Maximum date (yyyy-MM-dd format, binding supported).",
-    "ja": "選択可能な最大日付（`yyyy-MM-dd` 形式、binding 可）。"
+    "en": "Latest selectable value (binding supported), in the mode's shape (\"yyyy-MM-dd\", \"HH:mm\" or \"yyyy-MM-dd HH:mm\"), or else in dateStringFormat.",
+    "ja": "選べる最も遅い値（binding 可）。モードの形（\"yyyy-MM-dd\"、\"HH:mm\"、\"yyyy-MM-dd HH:mm\"）、読めなければ dateStringFormat で読む。"
   },
   "selectedDate": {
-    "en": "Initial selected date (yyyy-MM-dd format, two-way binding). When the bound value is nil or empty string, the picker is rendered with no selection — it is NOT silently replaced with today's date. ViewModel must seed an explicit Date value if a default is desired.",
-    "ja": "初期選択日付（`yyyy-MM-dd` 形式、双方向 binding）。binding が nil または空文字のときはピッカーは未選択で描画される（暗黙的に「今日」へフォールバックしない）。デフォルト値が必要なら ViewModel 側で明示的に `Date` を初期化する。"
+    "en": "Selected date as a String (two-way binding), in the shape `datePickerMode` fixes: date \"yyyy-MM-dd\", time \"HH:mm\", dateAndTime \"yyyy-MM-dd HH:mm\" (24-hour clock, POSIX locale). When the bound value is nil or an empty string, the picker shows no selection; it is not replaced with today's date.",
+    "ja": "選んだ日付の String（双方向 binding）。形は `datePickerMode` で決まる: date は \"yyyy-MM-dd\"、time は \"HH:mm\"、dateAndTime は \"yyyy-MM-dd HH:mm\"（24 時間制、POSIX のロケール）。binding が nil か空文字のとき、ピッカーは未選択で描かれ、今日の日付にはならない。"
   },
   "selectedIndex": {
     "en": "Initial selected index for normal picker (two-way binding).",

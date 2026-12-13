@@ -1141,16 +1141,16 @@
                 ]
               },
               "description": {
-                "en": "Date string format.",
-                "ja": "日付フォーマット（iOS の `DateFormatter` 構文）。"
+                "en": "The label's date pattern. It shapes only the text shown; the value keeps the mode's fixed shape.",
+                "ja": "ラベルの日付の形。表示する文字だけを決め、値はモードで決まった形のまま。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Format string for displayed date when the value is bound as a String. Uses Unicode date format patterns (`yyyy-MM-dd`, etc.).",
-                "ja": "値を String でバインドした場合の表示フォーマット文字列。Unicode 日付フォーマットパターン（`yyyy-MM-dd` 等）。"
+                "en": "The label's date pattern (Unicode date format patterns, such as `yyyy/MM/dd` or `H:mm`). From jsonui-cli 2.6.8, SwiftJsonUI 10.47.0 and KotlinJsonUI 2.67.1 it shapes only the text the closed face shows. The value (`selectedDate`, its write-back and what `onValueChange` receives) keeps the mode's fixed shape; see `selectedDate`. `dateStringFormat` is only the second pattern tried when reading `selectedDate`, `minimumDate` and `maximumDate`. For example, with `datePickerMode: time` and `dateStringFormat` \"h:mm a\", 2:05 in the afternoon shows in that pattern and the value is \"14:05\". `dateFormat` is an alias.",
+                "ja": "ラベルの日付の形です（`yyyy/MM/dd` や `H:mm` のような Unicode の日付パターン）。jsonui-cli 2.6.8・SwiftJsonUI 10.47.0・KotlinJsonUI 2.67.1 から、閉じた面に出る文字だけを決めます。値（`selectedDate`、その書き戻し、`onValueChange` が受け取るもの）は、モードで決まった形のままです（`selectedDate` を参照）。`dateStringFormat` は、`selectedDate`・`minimumDate`・`maximumDate` を読むときに 2 番目に試す形にすぎません。たとえば `datePickerMode: time` で `dateStringFormat` が \"h:mm a\" なら、午後 2 時 5 分はその形で表示され、値は \"14:05\" です。`dateFormat` は別名です。"
               },
               "type": "string",
               "required": ""
@@ -1802,16 +1802,16 @@
                 ]
               },
               "description": {
-                "en": "Maximum date (yyyy-MM-dd format, binding supported).",
-                "ja": "選択可能な最大日付（`yyyy-MM-dd` 形式、binding 可）。"
+                "en": "Latest selectable value (binding supported), in the mode's shape (\"yyyy-MM-dd\", \"HH:mm\" or \"yyyy-MM-dd HH:mm\"), or else in dateStringFormat.",
+                "ja": "選べる最も遅い値（binding 可）。モードの形（\"yyyy-MM-dd\"、\"HH:mm\"、\"yyyy-MM-dd HH:mm\"）、読めなければ dateStringFormat で読む。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Latest selectable date.",
-                "ja": "選択可能な最遅日付。"
+                "en": "Latest selectable value, a String or a binding, read the same way as `minimumDate`: the mode's shape first, then `dateStringFormat`. With `datePickerMode: time` the \"HH:mm\" bounds apply as that time on the day being picked. A pick outside the range moves to the nearer end, and `onValueChange` receives that end: with `minimumDate` \"22:00\" and `maximumDate` \"23:30\", a pick of 21:59 becomes \"22:00\" and 23:31 becomes \"23:30\". When `minimumDate` is later than `maximumDate` (a range over midnight, such as \"23:00\" to \"01:00\"), neither applies. Written alone, each bounds its own side only.",
+                "ja": "選べる最も遅い値で、String か binding です。`minimumDate` と同じく、まずモードの形で読み、読めなければ `dateStringFormat` で読みます。`datePickerMode: time` のとき、\"HH:mm\" の範囲は、選んでいる日のその時刻として効きます。範囲の外の時刻は近い方の端になり、`onValueChange` もその端を受け取ります。`minimumDate` が \"22:00\"、`maximumDate` が \"23:30\" なら、21:59 を選ぶと \"22:00\"、23:31 を選ぶと \"23:30\" になります。`minimumDate` が `maximumDate` より遅いとき（\"23:00\" から \"01:00\" のように日をまたぐ範囲）は、どちらも効きません。片方だけ書いたときは、その側だけが効きます。"
               },
               "type": "string | binding",
               "required": ""
@@ -1872,16 +1872,16 @@
                 ]
               },
               "description": {
-                "en": "Minimum date (yyyy-MM-dd format, binding supported).",
-                "ja": "選択可能な最小日付（`yyyy-MM-dd` 形式、binding 可）。"
+                "en": "Earliest selectable value (binding supported), in the mode's shape (\"yyyy-MM-dd\", \"HH:mm\" or \"yyyy-MM-dd HH:mm\"), or else in dateStringFormat.",
+                "ja": "選べる最も早い値（binding 可）。モードの形（\"yyyy-MM-dd\"、\"HH:mm\"、\"yyyy-MM-dd HH:mm\"）、読めなければ dateStringFormat で読む。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Earliest selectable date. ISO 8601 string or date binding. Use with `selectItemType: Date`.",
-                "ja": "選択可能な最早日付。ISO 8601 文字列または日付バインド。`selectItemType: Date` と併用。"
+                "en": "Earliest selectable value, a String or a binding; use with `selectItemType: Date`. It is read as `selectedDate` is: the mode's shape first (`date` \"yyyy-MM-dd\", `time` \"HH:mm\", `dateAndTime` \"yyyy-MM-dd HH:mm\"), then `dateStringFormat`. With `datePickerMode: time` the \"HH:mm\" bounds apply as that time on the day being picked. A pick outside the range moves to the nearer end, and `onValueChange` receives that end: with `minimumDate` \"22:00\" and `maximumDate` \"23:30\", a pick of 21:59 becomes \"22:00\" and 23:31 becomes \"23:30\". When `minimumDate` is later than `maximumDate` (a range over midnight, such as \"23:00\" to \"01:00\"), neither applies. Written alone, each bounds its own side only. Read from the attribute definitions and the shared cases (select_box_date_value_vectors.json); the web helper was run here against those cases with the pinned toolchain (every row passed), iOS and Android were not measured here.",
+                "ja": "選べる最も早い値で、String か binding です。`selectItemType: Date` と一緒に使います。`selectedDate` と同じく、まずモードの形（`date` は \"yyyy-MM-dd\"、`time` は \"HH:mm\"、`dateAndTime` は \"yyyy-MM-dd HH:mm\"）で読み、読めなければ `dateStringFormat` で読みます。`datePickerMode: time` のとき、\"HH:mm\" の範囲は、選んでいる日のその時刻として効きます。範囲の外の時刻は近い方の端になり、`onValueChange` もその端を受け取ります。`minimumDate` が \"22:00\"、`maximumDate` が \"23:30\" なら、21:59 を選ぶと \"22:00\"、23:31 を選ぶと \"23:30\" になります。`minimumDate` が `maximumDate` より遅いとき（\"23:00\" から \"01:00\" のように日をまたぐ範囲）は、どちらも効きません。片方だけ書いたときは、その側だけが効きます。属性定義と共通の事例（select_box_date_value_vectors.json）から書いています。web の helper は、pin したツールチェーンでその事例に通して確かめました（全部の行が合格）。iOS と Android はここでは測っていません。"
               },
               "type": "string | binding",
               "required": ""
@@ -2345,16 +2345,16 @@
                 ]
               },
               "description": {
-                "en": "Initial selected date (yyyy-MM-dd format, two-way binding). When the bound value is nil or empty string, the picker is rendered with no selection — it is NOT silently replaced with today's date. ViewModel must seed an explicit Date value if a default is desired.",
-                "ja": "初期選択日付（`yyyy-MM-dd` 形式、双方向 binding）。binding が nil または空文字のときはピッカーは未選択で描画される（暗黙的に「今日」へフォールバックしない）。デフォルト値が必要なら ViewModel 側で明示的に `Date` を初期化する。"
+                "en": "Selected date as a String (two-way binding), in the shape `datePickerMode` fixes: date \"yyyy-MM-dd\", time \"HH:mm\", dateAndTime \"yyyy-MM-dd HH:mm\" (24-hour clock, POSIX locale). When the bound value is nil or an empty string, the picker shows no selection; it is not replaced with today's date.",
+                "ja": "選んだ日付の String（双方向 binding）。形は `datePickerMode` で決まる: date は \"yyyy-MM-dd\"、time は \"HH:mm\"、dateAndTime は \"yyyy-MM-dd HH:mm\"（24 時間制、POSIX のロケール）。binding が nil か空文字のとき、ピッカーは未選択で描かれ、今日の日付にはならない。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Two-way binding to the picked date (Date object). Alternative to `selectedValue` when in date-picker mode. **Nil binding stays nil**: when the bound value is `nil` or empty string, the picker shows no selection and emits `nil` back through the binding — it does NOT silently fall back to today's date. If a default is required, seed the ViewModel with an explicit Date value before the picker mounts.",
-                "ja": "選択された日付（Date オブジェクト）への two-way binding。日付ピッカーモード時の `selectedValue` 代替。**nil binding はそのまま nil**：binding 値が `nil` または空文字のときピッカーは未選択で描画され、binding にも `nil` が伝播する（暗黙的に今日の日付にフォールバックしない）。デフォルト値が必要なら、ピッカーが mount される前に ViewModel 側で明示的に Date を初期化すること。"
+                "en": "Two-way binding to the picked date, as a String. From jsonui-cli 2.6.8, SwiftJsonUI 10.47.0 and KotlinJsonUI 2.67.1 the value has one shape on every platform, apart from `dateStringFormat`: `datePickerMode` decides one shape: `date` \"yyyy-MM-dd\", `time` \"HH:mm\", `dateAndTime` \"yyyy-MM-dd HH:mm\" (one space between, 24-hour clock, POSIX locale, Gregorian calendar, the device's time zone). The write-back to `selectedDate` and the value `onValueChange` receives are always that string, never the label's text. Reading `selectedDate` tries that shape first and then `dateStringFormat`, so a value written in the label's pattern still reads. Nil binding stays nil: when the bound value is `nil` or an empty string, the picker shows no selection and emits `nil` back through the binding; it does not fall back to today's date. If a default is required, seed the ViewModel with a value in the shape above before the picker mounts. Read from the attribute definitions and the shared cases (select_box_date_value_vectors.json); the web helper was run here against those cases with the pinned toolchain (every row passed), iOS and Android were not measured here.",
+                "ja": "選んだ日付への two-way binding で、値は String です。jsonui-cli 2.6.8・SwiftJsonUI 10.47.0・KotlinJsonUI 2.67.1 から、値の形は `dateStringFormat` とは関係なく、どのプラットフォームでも同じです。形は `datePickerMode` で 1 つに決まります。`date` は \"yyyy-MM-dd\"、`time` は \"HH:mm\"、`dateAndTime` は \"yyyy-MM-dd HH:mm\" です（間は空白 1 つ、24 時間制、POSIX のロケール、グレゴリオ暦、端末の時間帯）。`selectedDate` に書き戻される値と `onValueChange` が受け取る値は、いつもこの形の文字列で、ラベルの文字ではありません。`selectedDate` を読むときは、まずこの形で読み、読めなければ `dateStringFormat` で読むので、ラベルの形で書いた値も読めます。nil の binding は nil のままです。binding の値が `nil` か空文字のとき、ピッカーは未選択で描かれ、binding にも `nil` が返ります。今日の日付にはなりません。既定の値が要るなら、ピッカーが出る前に ViewModel に上の形の値を入れておきます。属性定義と共通の事例（select_box_date_value_vectors.json）から書いています。web の helper は、pin したツールチェーンでその事例に通して確かめました（全部の行が合格）。iOS と Android はここでは測っていません。"
               },
               "type": "string | binding",
               "required": ""
@@ -2833,8 +2833,8 @@
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Fires after the user confirms a selection. What the handler receives is decided by its declared parameters, the same on every platform: `(() -> Void)?` receives nothing and the ViewModel reads the bound value back; a lone `(String)` receives the selected item; a lone `(Int)` receives the selected index; `(String, Int)` receives the viewId and the index; `(String, String)` receives the viewId and the item. The index is the picked row's place in `items`, whatever is bound. A date picker has no index: an `(Int)` handler there is a build warning and receives the value. The web generator and the Android Compose codegen follow this table. Read from the converter changes and the attribute definitions, not measured here.",
-                "ja": "選択確定後に発火。handler が受け取るものは、宣言した引数で決まり、全プラットフォームで同じ: `(() -> Void)?` は何も受け取らず、ViewModel が束縛値を読み戻す。単独の `(String)` は選んだ item、単独の `(Int)` は選んだ index、`(String, Int)` は viewId と index、`(String, String)` は viewId と item を受け取る。index は、何を束縛していても、選んだ行の `items` の中の位置。日付ピッカーには index が無く、`(Int)` の handler はビルドの警告になり、値を受け取る。web のジェネレータと Android の Compose codegen はこの表に従う。コンバータの変更と属性定義を読んだもので、こちらでは未測定。"
+                "en": "Fires after the user confirms a selection. What the handler receives is decided by its declared parameters, the same on every platform: `(() -> Void)?` receives nothing and the ViewModel reads the bound value back; a lone `(String)` receives the selected item; a lone `(Int)` receives the selected index; `(String, Int)` receives the viewId and the index; `(String, String)` receives the viewId and the item. The index is the picked row's place in `items`, whatever is bound. A date picker has no index: an `(Int)` handler there is a build warning and receives the value. With `selectItemType: Date` the value is the date as a String in the mode's fixed shape (`date` \"yyyy-MM-dd\", `time` \"HH:mm\", `dateAndTime` \"yyyy-MM-dd HH:mm\", 24-hour clock), never `dateStringFormat`'s text; see `selectedDate`. The web generator and the Android Compose codegen follow this table. Read from the converter changes and the attribute definitions, not measured here.",
+                "ja": "選択確定後に発火。handler が受け取るものは、宣言した引数で決まり、全プラットフォームで同じ: `(() -> Void)?` は何も受け取らず、ViewModel が束縛値を読み戻す。単独の `(String)` は選んだ item、単独の `(Int)` は選んだ index、`(String, Int)` は viewId と index、`(String, String)` は viewId と item を受け取る。index は、何を束縛していても、選んだ行の `items` の中の位置。日付ピッカーには index が無く、`(Int)` の handler はビルドの警告になり、値を受け取る。`selectItemType: Date` のとき、値はモードで決まった形の String（`date` は \"yyyy-MM-dd\"、`time` は \"HH:mm\"、`dateAndTime` は \"yyyy-MM-dd HH:mm\"、24 時間制）で、`dateStringFormat` の文字ではない（`selectedDate` を参照）。web のジェネレータと Android の Compose codegen はこの表に従う。コンバータの変更と属性定義を読んだもので、こちらでは未測定。"
               },
               "type": "binding",
               "required": ""
@@ -4192,16 +4192,16 @@
                 ]
               },
               "description": {
-                "en": "Date string format.",
-                "ja": "日付フォーマット（iOS の `DateFormatter` 構文）。"
+                "en": "The label's date pattern. It shapes only the text shown; the value keeps the mode's fixed shape.",
+                "ja": "ラベルの日付の形。表示する文字だけを決め、値はモードで決まった形のまま。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Format string for displayed date when the value is bound as a String. Uses Unicode date format patterns (`yyyy-MM-dd`, etc.).",
-                "ja": "値を String でバインドした場合の表示フォーマット文字列。Unicode 日付フォーマットパターン（`yyyy-MM-dd` 等）。"
+                "en": "The label's date pattern (Unicode date format patterns, such as `yyyy/MM/dd` or `H:mm`). From jsonui-cli 2.6.8, SwiftJsonUI 10.47.0 and KotlinJsonUI 2.67.1 it shapes only the text the closed face shows. The value (`selectedDate`, its write-back and what `onValueChange` receives) keeps the mode's fixed shape; see `selectedDate`. `dateStringFormat` is only the second pattern tried when reading `selectedDate`, `minimumDate` and `maximumDate`. For example, with `datePickerMode: time` and `dateStringFormat` \"h:mm a\", 2:05 in the afternoon shows in that pattern and the value is \"14:05\". `dateFormat` is an alias.",
+                "ja": "ラベルの日付の形です（`yyyy/MM/dd` や `H:mm` のような Unicode の日付パターン）。jsonui-cli 2.6.8・SwiftJsonUI 10.47.0・KotlinJsonUI 2.67.1 から、閉じた面に出る文字だけを決めます。値（`selectedDate`、その書き戻し、`onValueChange` が受け取るもの）は、モードで決まった形のままです（`selectedDate` を参照）。`dateStringFormat` は、`selectedDate`・`minimumDate`・`maximumDate` を読むときに 2 番目に試す形にすぎません。たとえば `datePickerMode: time` で `dateStringFormat` が \"h:mm a\" なら、午後 2 時 5 分はその形で表示され、値は \"14:05\" です。`dateFormat` は別名です。"
               },
               "type": "string",
               "required": ""
@@ -4853,16 +4853,16 @@
                 ]
               },
               "description": {
-                "en": "Maximum date (yyyy-MM-dd format, binding supported).",
-                "ja": "選択可能な最大日付（`yyyy-MM-dd` 形式、binding 可）。"
+                "en": "Latest selectable value (binding supported), in the mode's shape (\"yyyy-MM-dd\", \"HH:mm\" or \"yyyy-MM-dd HH:mm\"), or else in dateStringFormat.",
+                "ja": "選べる最も遅い値（binding 可）。モードの形（\"yyyy-MM-dd\"、\"HH:mm\"、\"yyyy-MM-dd HH:mm\"）、読めなければ dateStringFormat で読む。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Latest selectable date.",
-                "ja": "選択可能な最遅日付。"
+                "en": "Latest selectable value, a String or a binding, read the same way as `minimumDate`: the mode's shape first, then `dateStringFormat`. With `datePickerMode: time` the \"HH:mm\" bounds apply as that time on the day being picked. A pick outside the range moves to the nearer end, and `onValueChange` receives that end: with `minimumDate` \"22:00\" and `maximumDate` \"23:30\", a pick of 21:59 becomes \"22:00\" and 23:31 becomes \"23:30\". When `minimumDate` is later than `maximumDate` (a range over midnight, such as \"23:00\" to \"01:00\"), neither applies. Written alone, each bounds its own side only.",
+                "ja": "選べる最も遅い値で、String か binding です。`minimumDate` と同じく、まずモードの形で読み、読めなければ `dateStringFormat` で読みます。`datePickerMode: time` のとき、\"HH:mm\" の範囲は、選んでいる日のその時刻として効きます。範囲の外の時刻は近い方の端になり、`onValueChange` もその端を受け取ります。`minimumDate` が \"22:00\"、`maximumDate` が \"23:30\" なら、21:59 を選ぶと \"22:00\"、23:31 を選ぶと \"23:30\" になります。`minimumDate` が `maximumDate` より遅いとき（\"23:00\" から \"01:00\" のように日をまたぐ範囲）は、どちらも効きません。片方だけ書いたときは、その側だけが効きます。"
               },
               "type": "string | binding",
               "required": ""
@@ -4923,16 +4923,16 @@
                 ]
               },
               "description": {
-                "en": "Minimum date (yyyy-MM-dd format, binding supported).",
-                "ja": "選択可能な最小日付（`yyyy-MM-dd` 形式、binding 可）。"
+                "en": "Earliest selectable value (binding supported), in the mode's shape (\"yyyy-MM-dd\", \"HH:mm\" or \"yyyy-MM-dd HH:mm\"), or else in dateStringFormat.",
+                "ja": "選べる最も早い値（binding 可）。モードの形（\"yyyy-MM-dd\"、\"HH:mm\"、\"yyyy-MM-dd HH:mm\"）、読めなければ dateStringFormat で読む。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Earliest selectable date. ISO 8601 string or date binding. Use with `selectItemType: Date`.",
-                "ja": "選択可能な最早日付。ISO 8601 文字列または日付バインド。`selectItemType: Date` と併用。"
+                "en": "Earliest selectable value, a String or a binding; use with `selectItemType: Date`. It is read as `selectedDate` is: the mode's shape first (`date` \"yyyy-MM-dd\", `time` \"HH:mm\", `dateAndTime` \"yyyy-MM-dd HH:mm\"), then `dateStringFormat`. With `datePickerMode: time` the \"HH:mm\" bounds apply as that time on the day being picked. A pick outside the range moves to the nearer end, and `onValueChange` receives that end: with `minimumDate` \"22:00\" and `maximumDate` \"23:30\", a pick of 21:59 becomes \"22:00\" and 23:31 becomes \"23:30\". When `minimumDate` is later than `maximumDate` (a range over midnight, such as \"23:00\" to \"01:00\"), neither applies. Written alone, each bounds its own side only. Read from the attribute definitions and the shared cases (select_box_date_value_vectors.json); the web helper was run here against those cases with the pinned toolchain (every row passed), iOS and Android were not measured here.",
+                "ja": "選べる最も早い値で、String か binding です。`selectItemType: Date` と一緒に使います。`selectedDate` と同じく、まずモードの形（`date` は \"yyyy-MM-dd\"、`time` は \"HH:mm\"、`dateAndTime` は \"yyyy-MM-dd HH:mm\"）で読み、読めなければ `dateStringFormat` で読みます。`datePickerMode: time` のとき、\"HH:mm\" の範囲は、選んでいる日のその時刻として効きます。範囲の外の時刻は近い方の端になり、`onValueChange` もその端を受け取ります。`minimumDate` が \"22:00\"、`maximumDate` が \"23:30\" なら、21:59 を選ぶと \"22:00\"、23:31 を選ぶと \"23:30\" になります。`minimumDate` が `maximumDate` より遅いとき（\"23:00\" から \"01:00\" のように日をまたぐ範囲）は、どちらも効きません。片方だけ書いたときは、その側だけが効きます。属性定義と共通の事例（select_box_date_value_vectors.json）から書いています。web の helper は、pin したツールチェーンでその事例に通して確かめました（全部の行が合格）。iOS と Android はここでは測っていません。"
               },
               "type": "string | binding",
               "required": ""
@@ -5197,8 +5197,8 @@
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Fires after the user confirms a selection. What the handler receives is decided by its declared parameters, the same on every platform: `(() -> Void)?` receives nothing and the ViewModel reads the bound value back; a lone `(String)` receives the selected item; a lone `(Int)` receives the selected index; `(String, Int)` receives the viewId and the index; `(String, String)` receives the viewId and the item. The index is the picked row's place in `items`, whatever is bound. A date picker has no index: an `(Int)` handler there is a build warning and receives the value. The web generator and the Android Compose codegen follow this table. Read from the converter changes and the attribute definitions, not measured here.",
-                "ja": "選択確定後に発火。handler が受け取るものは、宣言した引数で決まり、全プラットフォームで同じ: `(() -> Void)?` は何も受け取らず、ViewModel が束縛値を読み戻す。単独の `(String)` は選んだ item、単独の `(Int)` は選んだ index、`(String, Int)` は viewId と index、`(String, String)` は viewId と item を受け取る。index は、何を束縛していても、選んだ行の `items` の中の位置。日付ピッカーには index が無く、`(Int)` の handler はビルドの警告になり、値を受け取る。web のジェネレータと Android の Compose codegen はこの表に従う。コンバータの変更と属性定義を読んだもので、こちらでは未測定。"
+                "en": "Fires after the user confirms a selection. What the handler receives is decided by its declared parameters, the same on every platform: `(() -> Void)?` receives nothing and the ViewModel reads the bound value back; a lone `(String)` receives the selected item; a lone `(Int)` receives the selected index; `(String, Int)` receives the viewId and the index; `(String, String)` receives the viewId and the item. The index is the picked row's place in `items`, whatever is bound. A date picker has no index: an `(Int)` handler there is a build warning and receives the value. With `selectItemType: Date` the value is the date as a String in the mode's fixed shape (`date` \"yyyy-MM-dd\", `time` \"HH:mm\", `dateAndTime` \"yyyy-MM-dd HH:mm\", 24-hour clock), never `dateStringFormat`'s text; see `selectedDate`. The web generator and the Android Compose codegen follow this table. Read from the converter changes and the attribute definitions, not measured here.",
+                "ja": "選択確定後に発火。handler が受け取るものは、宣言した引数で決まり、全プラットフォームで同じ: `(() -> Void)?` は何も受け取らず、ViewModel が束縛値を読み戻す。単独の `(String)` は選んだ item、単独の `(Int)` は選んだ index、`(String, Int)` は viewId と index、`(String, String)` は viewId と item を受け取る。index は、何を束縛していても、選んだ行の `items` の中の位置。日付ピッカーには index が無く、`(Int)` の handler はビルドの警告になり、値を受け取る。`selectItemType: Date` のとき、値はモードで決まった形の String（`date` は \"yyyy-MM-dd\"、`time` は \"HH:mm\"、`dateAndTime` は \"yyyy-MM-dd HH:mm\"、24 時間制）で、`dateStringFormat` の文字ではない（`selectedDate` を参照）。web のジェネレータと Android の Compose codegen はこの表に従う。コンバータの変更と属性定義を読んだもので、こちらでは未測定。"
               },
               "type": "binding",
               "required": ""
@@ -5467,16 +5467,16 @@
                 ]
               },
               "description": {
-                "en": "Initial selected date (yyyy-MM-dd format, two-way binding). When the bound value is nil or empty string, the picker is rendered with no selection — it is NOT silently replaced with today's date. ViewModel must seed an explicit Date value if a default is desired.",
-                "ja": "初期選択日付（`yyyy-MM-dd` 形式、双方向 binding）。binding が nil または空文字のときはピッカーは未選択で描画される（暗黙的に「今日」へフォールバックしない）。デフォルト値が必要なら ViewModel 側で明示的に `Date` を初期化する。"
+                "en": "Selected date as a String (two-way binding), in the shape `datePickerMode` fixes: date \"yyyy-MM-dd\", time \"HH:mm\", dateAndTime \"yyyy-MM-dd HH:mm\" (24-hour clock, POSIX locale). When the bound value is nil or an empty string, the picker shows no selection; it is not replaced with today's date.",
+                "ja": "選んだ日付の String（双方向 binding）。形は `datePickerMode` で決まる: date は \"yyyy-MM-dd\"、time は \"HH:mm\"、dateAndTime は \"yyyy-MM-dd HH:mm\"（24 時間制、POSIX のロケール）。binding が nil か空文字のとき、ピッカーは未選択で描かれ、今日の日付にはならない。"
               },
               "platformMatrixVisibility": "gone",
               "platformIosLabel": "✓",
               "platformAndroidLabel": "✓",
               "platformWebLabel": "✓",
               "note": {
-                "en": "Two-way binding to the picked date (Date object). Alternative to `selectedValue` when in date-picker mode. **Nil binding stays nil**: when the bound value is `nil` or empty string, the picker shows no selection and emits `nil` back through the binding — it does NOT silently fall back to today's date. If a default is required, seed the ViewModel with an explicit Date value before the picker mounts.",
-                "ja": "選択された日付（Date オブジェクト）への two-way binding。日付ピッカーモード時の `selectedValue` 代替。**nil binding はそのまま nil**：binding 値が `nil` または空文字のときピッカーは未選択で描画され、binding にも `nil` が伝播する（暗黙的に今日の日付にフォールバックしない）。デフォルト値が必要なら、ピッカーが mount される前に ViewModel 側で明示的に Date を初期化すること。"
+                "en": "Two-way binding to the picked date, as a String. From jsonui-cli 2.6.8, SwiftJsonUI 10.47.0 and KotlinJsonUI 2.67.1 the value has one shape on every platform, apart from `dateStringFormat`: `datePickerMode` decides one shape: `date` \"yyyy-MM-dd\", `time` \"HH:mm\", `dateAndTime` \"yyyy-MM-dd HH:mm\" (one space between, 24-hour clock, POSIX locale, Gregorian calendar, the device's time zone). The write-back to `selectedDate` and the value `onValueChange` receives are always that string, never the label's text. Reading `selectedDate` tries that shape first and then `dateStringFormat`, so a value written in the label's pattern still reads. Nil binding stays nil: when the bound value is `nil` or an empty string, the picker shows no selection and emits `nil` back through the binding; it does not fall back to today's date. If a default is required, seed the ViewModel with a value in the shape above before the picker mounts. Read from the attribute definitions and the shared cases (select_box_date_value_vectors.json); the web helper was run here against those cases with the pinned toolchain (every row passed), iOS and Android were not measured here.",
+                "ja": "選んだ日付への two-way binding で、値は String です。jsonui-cli 2.6.8・SwiftJsonUI 10.47.0・KotlinJsonUI 2.67.1 から、値の形は `dateStringFormat` とは関係なく、どのプラットフォームでも同じです。形は `datePickerMode` で 1 つに決まります。`date` は \"yyyy-MM-dd\"、`time` は \"HH:mm\"、`dateAndTime` は \"yyyy-MM-dd HH:mm\" です（間は空白 1 つ、24 時間制、POSIX のロケール、グレゴリオ暦、端末の時間帯）。`selectedDate` に書き戻される値と `onValueChange` が受け取る値は、いつもこの形の文字列で、ラベルの文字ではありません。`selectedDate` を読むときは、まずこの形で読み、読めなければ `dateStringFormat` で読むので、ラベルの形で書いた値も読めます。nil の binding は nil のままです。binding の値が `nil` か空文字のとき、ピッカーは未選択で描かれ、binding にも `nil` が返ります。今日の日付にはなりません。既定の値が要るなら、ピッカーが出る前に ViewModel に上の形の値を入れておきます。属性定義と共通の事例（select_box_date_value_vectors.json）から書いています。web の helper は、pin したツールチェーンでその事例に通して確かめました（全部の行が合格）。iOS と Android はここでは測っていません。"
               },
               "type": "string | binding",
               "required": ""
