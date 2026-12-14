@@ -481,6 +481,35 @@
                       "filename": "web harness — seeding a cookie that clearState removed",
                       "showLineNumbers": false,
                       "copyable": true
+                    },
+                    {
+                      "type": "Label",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "fontSize": 16,
+                      "fontColor": "#475467",
+                      "text": "section_launch_ios"
+                    },
+                    {
+                      "type": "CodeBlock",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "code": "import XCTest\nimport JsonUITestRunner\n\nfinal class ProfileUITests: XCTestCase {\n    func testProfile() throws {\n        let app = XCUIApplication()\n        app.launchEnvironment[\"UITEST_API_BASE_URL\"] = \"http://127.0.0.1:8790\"  // the host's own keys stay\n        // no app.launch(): the runner makes the one launch\n\n        var config = TestRunnerConfig()\n        config.runnerLaunchesApp = true\n        let result = try runJsonUITest(resourceName: \"profile.test\",\n                                       bundle: Bundle(for: type(of: self)),\n                                       app: app, config: config)\n        XCTAssertTrue(result.allPassed, \"Failed cases: \\(result.failedCount)\")\n    }\n}",
+                      "language": "swift",
+                      "filename": "iOS harness — the runner makes the launch (jsonui-test-runner-ios 2.7.0+)",
+                      "showLineNumbers": false,
+                      "copyable": true
+                    },
+                    {
+                      "type": "Label",
+                      "width": "matchParent",
+                      "height": "wrapContent",
+                      "topMargin": 12,
+                      "fontSize": 16,
+                      "fontColor": "#475467",
+                      "text": "section_launch_ios_default"
                     }
                   ]
                 },
