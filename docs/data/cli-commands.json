@@ -5299,8 +5299,8 @@
       "command": "verify run",
       "synopsis": "jsonui-test verify run [SCREEN ...] [--platform web|android|ios] [--no-coverage] [--timeout SEC] [--lock-wait SEC] [--keep-temp] [--json]",
       "purpose": {
-        "en": "Run from the app directory. Per screen and platform, runs the branch tests `generate branch-tests` wrote and the unit-contract tests the screen's `unitContracts` declare, with the platform's own test command (vitest, Gradle, xcodebuild) and coverage, and writes what ran against which inputs to `<screen>.<platform>.run.json` (`_app.<platform>.run.json` for the app contracts spec's unit tests). The generated files must be current first (`generate branch-tests --check`); a stale tree cannot start. Nothing is written into the project. Records go outside the project: `<base>/<store key>/`, where `<base>` is `$JSONUI_TEST_VERIFY_DIR` when it is an absolute path and `~/.local/state/jsonui-test/verify` otherwise, and the store key is 16 hex digits of the repository and the app directory (every worktree of one repository shares it). Platform settings come from `test.verify.<platform>` in jui.config.json. Exit per screen and platform, composed 2 > 1 > 3 > 0: 0 pass, 1 failed (a failed or missing row or unit case, or no result from the native command), 2 cannot start, 3 unmeasured (a skipped test, coverage not measured, inputs changed during the run, or a default platform with no `test.verify.<platform>`). SIGINT / SIGTERM / SIGHUP clean up and exit 128 + the signal, and the pair that was running writes no record.",
-        "ja": "アプリのディレクトリ（jui.config.json のある所）で流す。画面とプラットフォームごとに、`generate branch-tests` が書いた branch tests と、画面の `unitContracts` が宣言した unit 契約のテストを、そのプラットフォームの道具（vitest・Gradle・xcodebuild）でカバレッジ付きで流し、何をどの入力に対して流したかを `<screen>.<platform>.run.json` に書く（app contracts spec の unit テストは `_app.<platform>.run.json`）。先に生成物が最新である必要がある（`generate branch-tests --check`）。古い木では始められない。プロジェクトの中には何も書かない。記録はプロジェクトの外に書く: `<base>/<store key>/`。`<base>` は `$JSONUI_TEST_VERIFY_DIR`（絶対パスのとき）、それ以外は `~/.local/state/jsonui-test/verify`。store key はリポジトリとアプリのディレクトリから作る 16 桁の hex（同じリポジトリの worktree はどれも同じ場所を使う）。 プラットフォームの設定は jui.config.json の `test.verify.<platform>` から読む。exit は画面とプラットフォームごとで、2 > 1 > 3 > 0 の順に合成: 0 合格、1 失敗（落ちた・結果の無い行や unit ケース、またはネイティブのコマンドが結果を残さなかった）、2 始められない、3 測っていない（skip されたテスト、カバレッジを測らなかった、流している間に入力が変わった、`test.verify.<platform>` の無いプラットフォームを既定で選んだ）。SIGINT / SIGTERM / SIGHUP では片付けて 128 + シグナル番号で終わり、流していた組は記録を書かない。"
+        "en": "Run from the app directory. Per screen and platform, runs the branch tests `generate branch-tests` wrote and the unit-contract tests the screen's `unitContracts` declare, with the platform's own test command (vitest, Gradle, xcodebuild) and coverage, and writes what ran against which inputs to `<screen>.<platform>.run.json` (`_app.<platform>.run.json` for the app contracts spec's unit tests). The generated files must be current first (`generate branch-tests --check`); a stale tree cannot start. Nothing is written into the project. Records go outside the project: `<base>/<store key>/`, where `<base>` is `$JSONUI_TEST_VERIFY_DIR` when it is an absolute path and `~/.local/state/jsonui-test/verify` otherwise, and the store key is 16 hex digits of the repository and the app directory (every worktree of one repository shares it). On iOS the build goes into a DerivedData kept outside the project and reused by the next run (`verify clean` removes it). When the native command leaves no result, the reason names the first error line of its output. Platform settings come from `test.verify.<platform>` in jui.config.json. Exit per screen and platform, composed 2 > 1 > 3 > 0: 0 pass, 1 failed (a failed or missing row or unit case, or no result from the native command), 2 cannot start, 3 unmeasured (a skipped test, coverage not measured, inputs changed during the run, or a default platform with no `test.verify.<platform>`). SIGINT / SIGTERM / SIGHUP clean up and exit 128 + the signal, and the pair that was running writes no record.",
+        "ja": "アプリのディレクトリ（jui.config.json のある所）で流す。画面とプラットフォームごとに、`generate branch-tests` が書いた branch tests と、画面の `unitContracts` が宣言した unit 契約のテストを、そのプラットフォームの道具（vitest・Gradle・xcodebuild）でカバレッジ付きで流し、何をどの入力に対して流したかを `<screen>.<platform>.run.json` に書く（app contracts spec の unit テストは `_app.<platform>.run.json`）。先に生成物が最新である必要がある（`generate branch-tests --check`）。古い木では始められない。プロジェクトの中には何も書かない。記録はプロジェクトの外に書く: `<base>/<store key>/`。`<base>` は `$JSONUI_TEST_VERIFY_DIR`（絶対パスのとき）、それ以外は `~/.local/state/jsonui-test/verify`。store key はリポジトリとアプリのディレクトリから作る 16 桁の hex（同じリポジトリの worktree はどれも同じ場所を使う）。 iOS のビルドはプロジェクトの外に残す DerivedData に入れ、次の回も使う（消すのは `verify clean`）。ネイティブのコマンドが結果を残さなかった時は、その出力の最初のエラーの行を理由に書く。プラットフォームの設定は jui.config.json の `test.verify.<platform>` から読む。exit は画面とプラットフォームごとで、2 > 1 > 3 > 0 の順に合成: 0 合格、1 失敗（落ちた・結果の無い行や unit ケース、またはネイティブのコマンドが結果を残さなかった）、2 始められない、3 測っていない（skip されたテスト、カバレッジを測らなかった、流している間に入力が変わった、`test.verify.<platform>` の無いプラットフォームを既定で選んだ）。SIGINT / SIGTERM / SIGHUP では片付けて 128 + シグナル番号で終わり、流していた組は記録を書かない。"
       },
       "options": [
         {
@@ -5380,16 +5380,16 @@
         "jsonui-test generate"
       ],
       "verifiedAgainst": {
-        "version": "2.6.0",
+        "version": "2.6.15",
         "columns": 80,
         "python": "3.12",
         "helpHash": "a858ce657cce976c405f29a0c96c2dfa380589d8ed30aca7bb7421db235cb329",
-        "cardHash": "9fc6d4ad075495b7b64ccbdc2ebca0b210d2aa94a3134fae2f47bd82312dc9a3",
+        "cardHash": "4ae4e483bde9479c945f182a94bad29d25d5ed4a0beddbd50b41db1f7286d7fd",
         "fieldHashes": {
           "binary": "3b2560767fdf",
           "command": "4683f3cb38bb",
           "synopsis": "52905fbb7274",
-          "purpose": "18d05333df8a",
+          "purpose": "e5bf4ac04f2d",
           "options": "9922f9f393a1",
           "examples": "36ab065f3cd5",
           "aliases": "98edafdd23a8",
@@ -5465,11 +5465,68 @@
     },
     {
       "binary": "jsonui-test",
+      "command": "verify clean",
+      "synopsis": "jsonui-test verify clean [--all] [--json]",
+      "purpose": {
+        "en": "Remove the iOS DerivedData that `verify run` keeps. From 2.6.15 `verify run` builds iOS into `<base>/<store key>/_ios-derived/<tree id>/` (the tree id is 16 hex digits of the app directory's real path, so each worktree has its own) and keeps it, so the next run rebuilds only what changed; it starts fresh by itself when `xcodebuild -version` differs from the one that built it. Run from the app directory, `verify clean` removes that folder for this work tree only. Records, locks and the Swift packages (`_ios-packages`) are never removed. A folder whose tree lock another verify holds is left alone, its line goes to standard error, and the exit is 2. With nothing kept it prints `verify clean: nothing to remove` and exits 0.",
+        "ja": "`verify run` が残す iOS の DerivedData を消す。2.6.15 から `verify run` は iOS を `<base>/<store key>/_ios-derived/<tree id>/`（tree id はアプリのディレクトリの実パスから作る 16 桁の 16 進数なので、worktree ごとに別）にビルドして残し、次の回は変わった所だけをビルドし直す。`xcodebuild -version` がビルドした時と違えば、自分で作り直す。アプリのディレクトリで `verify clean` を流すと、この作業木の分のフォルダだけを消す。記録・ロック・Swift のパッケージ（`_ios-packages`）は消さない。別の verify が木のロックを持っているフォルダは残し、その行を標準エラーに出して exit 2。残っている物が無ければ `verify clean: nothing to remove` と出して exit 0。"
+      },
+      "options": [
+        {
+          "name": "--all",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Remove the kept DerivedData of every app under `<base>`, not only this one — other projects' and other worktrees' builds included.",
+            "ja": "この作業木の分だけでなく、`<base>` の下にあるすべてのアプリの分を消す。ほかのプロジェクトや worktree のビルドも消える。"
+          }
+        },
+        {
+          "name": "--json",
+          "type": "flag",
+          "default": "false",
+          "description": {
+            "en": "Machine-readable output: `{\"format\": \"jsonui-verify-clean\", \"version\": 1, \"removed\": [{\"path\", \"bytes\"}], \"exit\"}`.",
+            "ja": "機械可読の出力: `{\"format\": \"jsonui-verify-clean\", \"version\": 1, \"removed\": [{\"path\", \"bytes\"}], \"exit\"}`。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "language": "bash",
+          "code": "# this site, which runs no iOS (jsonui-cli 2.6.15)\n$ jsonui-test verify clean\nverify clean: nothing to remove\nverify clean: exit 0\n\n$ jsonui-test verify clean --json\n{\n  \"format\": \"jsonui-verify-clean\",\n  \"version\": 1,\n  \"removed\": [],\n  \"exit\": 0\n}"
+        }
+      ],
+      "aliases": [],
+      "seeAlso": [
+        "jsonui-test verify run",
+        "jsonui-test verify status"
+      ],
+      "verifiedAgainst": {
+        "version": "2.6.15",
+        "columns": 80,
+        "python": "3.12",
+        "helpHash": "73d333966545b9d6d4becc80fb34c6d55b99c9b116c213c49a63a5f0e00e2573",
+        "cardHash": "096118fad9b7b1f9aaf7f8a173b20b4fa74ba18a59ecdca398e1a041e8cf322e",
+        "fieldHashes": {
+          "binary": "3b2560767fdf",
+          "command": "faaae96b678c",
+          "synopsis": "cd9afde26315",
+          "purpose": "4242ecdbdeed",
+          "options": "fab5b1830dd1",
+          "examples": "e7ba85d38220",
+          "aliases": "98edafdd23a8",
+          "seeAlso": "be8b15ad0cc7"
+        }
+      }
+    },
+    {
+      "binary": "jsonui-test",
       "command": "verify mutate",
       "synopsis": "jsonui-test verify mutate [SCREEN ...] [--platform web|android|ios] [--method M] [--target T] [--budget MIN] [--screen-budget MIN] [--lock-wait SEC] [--rows-only] [--force] [--dry-run] [--keep-work] [--json]",
       "purpose": {
-        "en": "Mutation-test the generated branch tests and the unit-contract tests, on web, Android and iOS. Run `verify run` first: each pair's run record is read, and a missing or stale one skips the pair and names the `verify run` command to run. It then inserts one small bug at a time into the code the tests reach (an early return that no longer returns, a negated condition (on Kotlin, never one that checks null), a swapped comparison or `&&` / `||`, a changed literal, a dropped state write, a dropped call, never the statement that gives the value of a branch used as a value), runs only the tests that reach it, and records for every row and unit case whether some bug made it fail, in `<screen>.<platform>.mutation.json` next to the run record. A mutant that only made a test time out does not count as detected. The working tree is never written: web runs vitest through a config kept outside the project, Android and iOS run in a throwaway copy (`test.verify.mutate.cloneRoot`) under `$JSONUI_TEST_VERIFY_WORK_DIR` or `~/.local/state/jsonui-test/verify-work`. Results of units whose code and tests did not change carry over to the next run; a mutant is matched by its content, and the comparison includes the code that runs and judges mutants, not the jsonui-cli version, so from 2.6.14 a result survives an upgrade unless that code changed (installing 2.6.14 itself runs every unit again once: the record's format changed). Time limits come from `test.verify.mutate`; a pair whose budget runs out is written with `complete: false` and continued next time. Exit 0 pass, 1 a row or unit case not detected, 2 cannot start or cannot go on (including: the tests did not pass with every mutant off), 3 unmeasured (a pair skipped, a row `unknown`); composed 2 > 1 > 3 > 0.",
-        "ja": "web・Android・iOS で、生成した branch tests と unit 契約のテストを変異テストにかける。先に `verify run` が要る: 組ごとの run の記録を読み、無いか古ければその組は飛ばして、流すべき `verify run` のコマンドを示す。そのうえで、テストが通るコードに小さなバグを 1 つずつ入れ（早期 return が return しない、条件の否定（Kotlin では null を確かめる条件は除く）、比較や `&&` / `||` の入れ替え、リテラルの変更、状態への書き込みを落とす、呼び出しを落とす。値として使う枝の、値を返す文は落とさない）、そこに届くテストだけを流し、行と unit ケースごとに、どれかのバグで落ちたか（見つけたか）を run の記録の隣の `<screen>.<platform>.mutation.json` に書く。テストを時間切れにしただけの変異は見つけたうちに数えない。作業木には書かない: web はプロジェクトの外に置いた vitest の config を通して流し、Android と iOS は `$JSONUI_TEST_VERIFY_WORK_DIR`（無ければ `~/.local/state/jsonui-test/verify-work`）の下の使い捨ての写し（`test.verify.mutate.cloneRoot`）で流す。コードとテストが変わっていない単位の結果は次の回に持ち越す（変異は中身で照らし合わせ、比べる対象には jsonui-cli の版ではなく、変異を流して判定するコードが入る。なので 2.6.14 からは、そのコードが変わらない限り版を上げても持ち越す。2.6.14 を入れた時だけは記録の形が変わったので、どの単位も 1 回流し直す）。時間の上限は `test.verify.mutate` から読み、使い切った組は `complete: false` で書いて次の回に続ける。exit は 0 合格、1 見つからなかった行か unit ケースがある、2 始められない・続けられない（変異を全部外した状態でテストが通らなかったときを含む）、3 測っていない（飛ばした組、`unknown` の行）。2 > 1 > 3 > 0 の順に合成。"
+        "en": "Mutation-test the generated branch tests and the unit-contract tests, on web, Android and iOS. Run `verify run` first: each pair's run record is read, and a missing or stale one skips the pair and names the `verify run` command to run. It then inserts one small bug at a time into the code the tests reach (an early return that no longer returns, a negated condition (on Kotlin, never one that checks null), a swapped comparison or `&&` / `||`, a changed literal, a dropped state write, a dropped call, never the statement that gives the value of a branch used as a value), runs only the tests that reach it, and records for every row and unit case whether some bug made it fail, in `<screen>.<platform>.mutation.json` next to the run record. A mutant that only made a test time out does not count as detected. The working tree is never written: web runs vitest through a config kept outside the project, Android and iOS run in a throwaway copy (`test.verify.mutate.cloneRoot`) under `$JSONUI_TEST_VERIFY_WORK_DIR` or `~/.local/state/jsonui-test/verify-work`. Results of units whose code and tests did not change carry over to the next run; a mutant is matched by its content, and the comparison includes the code that runs and judges mutants, not the jsonui-cli version, so from 2.6.14 a result survives an upgrade unless that code changed (installing 2.6.14 itself runs every unit again once: the record's format changed). Time limits come from `test.verify.mutate`: before each mutant run the tool estimates it from what the pair's recent runs actually took, and a pair whose budget runs out is written with `complete: false` and continued next time; from 2.6.15 a pair whose baseline alone would use up the screen budget is skipped before it starts. Exit 0 pass, 1 a row or unit case not detected, 2 cannot start or cannot go on (including: the tests did not pass with every mutant off), 3 unmeasured (a pair skipped, a row `unknown`); composed 2 > 1 > 3 > 0.",
+        "ja": "web・Android・iOS で、生成した branch tests と unit 契約のテストを変異テストにかける。先に `verify run` が要る: 組ごとの run の記録を読み、無いか古ければその組は飛ばして、流すべき `verify run` のコマンドを示す。そのうえで、テストが通るコードに小さなバグを 1 つずつ入れ（早期 return が return しない、条件の否定（Kotlin では null を確かめる条件は除く）、比較や `&&` / `||` の入れ替え、リテラルの変更、状態への書き込みを落とす、呼び出しを落とす。値として使う枝の、値を返す文は落とさない）、そこに届くテストだけを流し、行と unit ケースごとに、どれかのバグで落ちたか（見つけたか）を run の記録の隣の `<screen>.<platform>.mutation.json` に書く。テストを時間切れにしただけの変異は見つけたうちに数えない。作業木には書かない: web はプロジェクトの外に置いた vitest の config を通して流し、Android と iOS は `$JSONUI_TEST_VERIFY_WORK_DIR`（無ければ `~/.local/state/jsonui-test/verify-work`）の下の使い捨ての写し（`test.verify.mutate.cloneRoot`）で流す。コードとテストが変わっていない単位の結果は次の回に持ち越す（変異は中身で照らし合わせ、比べる対象には jsonui-cli の版ではなく、変異を流して判定するコードが入る。なので 2.6.14 からは、そのコードが変わらない限り版を上げても持ち越す。2.6.14 を入れた時だけは記録の形が変わったので、どの単位も 1 回流し直す）。時間の上限は `test.verify.mutate` から読む。変異を 1 回流す前に、その組の最近の回が実際にかかった時間から見積もり、上限を使い切った組は `complete: false` で書いて次の回に続ける。2.6.15 からは、基準の実行だけで画面の上限を使い切る組は、始める前に飛ばす。exit は 0 合格、1 見つからなかった行か unit ケースがある、2 始められない・続けられない（変異を全部外した状態でテストが通らなかったときを含む）、3 測っていない（飛ばした組、`unknown` の行）。2 > 1 > 3 > 0 の順に合成。"
       },
       "options": [
         {
@@ -5593,16 +5650,16 @@
         "jsonui-test verify status"
       ],
       "verifiedAgainst": {
-        "version": "2.6.0",
+        "version": "2.6.15",
         "columns": 80,
         "python": "3.12",
         "helpHash": "f9ce101ba8edeb563d5d99f3024f55b385729ed7fe11ae2deabfd5f733b48476",
-        "cardHash": "e72dcd5f5ea214c207faa10f035743e29de6b8c903cfe17743dfc9a5ad3eb9a8",
+        "cardHash": "95c234738a9bc6a9efe7a1b8bb63572665979818dad548bc8fd21d4ac7aaca78",
         "fieldHashes": {
           "binary": "3b2560767fdf",
           "command": "7924393e20f2",
           "synopsis": "78f1c3191536",
-          "purpose": "311e338bfef5",
+          "purpose": "af7ca4dbd755",
           "options": "5566a2d4f5ba",
           "examples": "23da1b6b4f9a",
           "aliases": "98edafdd23a8",
