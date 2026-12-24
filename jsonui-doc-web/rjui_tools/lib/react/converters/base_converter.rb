@@ -25,12 +25,14 @@ require_relative '../responsive_helper'
 require_relative '../helpers/string_manager_helper'
 require_relative '../helpers/font_spec_helper'
 require_relative '../../core/enum_spelling'
+require_relative 'press_animation'
 
 module RjuiTools
   module React
     module Converters
       class BaseConverter
         include Helpers::StringManagerHelper
+        include PressAnimation
 
         attr_reader :json, :config
 
@@ -3274,6 +3276,9 @@ module RjuiTools
         def pressed_background_classes
           background = attributes['tapBackground']
           return [] if background.nil? || json['type'] == 'Button' || !click_attached?
+          # An animated View draws its pressed colour with the press (PressAnimation), on the same
+          # condition; computed here so a bound colour's custom property reaches the style.
+          return (prepare_press_animation; []) if press_draws_builtin?
 
           active = bound_state_color_class(background, custom_property: '--jui-tap-bg', prefix: 'active:bg') ||
                    (background.is_a?(String) ? "active:#{TailwindMapper.map_color(background, 'bg')}" : nil)
@@ -3758,6 +3763,7 @@ module RjuiTools
           @visibility_applied = true
           jsx = apply_interaction_class(jsx)
           jsx = apply_enabled_class(jsx)
+          jsx = apply_press_animation_class(jsx)
           jsx = apply_hidden_binding(jsx)
           jsx = apply_interaction_inert(jsx)
 

@@ -8,8 +8,8 @@
     "ja": "タップで ViewModel のイベントハンドラを起動するインタラクティブコンポーネント。見た目は `style` と子要素で決まり、タップ判定は常に領域全体。"
   },
   "usage": {
-    "en": "Always bind `onClick` to a ViewModel event. Never put navigation or business logic inside the Button JSON itself — that belongs in the ViewModel handler. For purely decorative \"button-looking\" non-interactive elements, use a styled View instead. Unwritten, `cornerRadius` is 0, a square corner, on all three platforms. The default is the library's and no setting changes it: write `cornerRadius` where a corner should be round. SwiftJsonUI has no SwiftJsonUIConfiguration.shared.button or .textField; a line that sets them does not compile.",
-    "ja": "`onClick` は必ず ViewModel のイベントにバインドする。遷移やビジネスロジックを Button の JSON 側に書くのは禁止（ViewModel 側に書く）。装飾だけで操作不能な「ボタン風」要素が必要なら、style を当てた View を使う。 `cornerRadius` を書かないと、3 面とも 0、つまり四角になる。既定はライブラリが決め、設定では変えられない。角を丸くしたい所には `cornerRadius` を書く。 SwiftJsonUI には SwiftJsonUIConfiguration.shared.button と .textField が無く、これらに値を入れる行はコンパイルが通らない。"
+    "en": "Always bind `onClick` to a ViewModel event. Never put navigation or business logic inside the Button JSON itself — that belongs in the ViewModel handler. For purely decorative \"button-looking\" non-interactive elements, use a styled View instead. Unwritten, `cornerRadius` is 0, a square corner, on all three platforms. The default is the library's and no setting changes it: write `cornerRadius` where a corner should be round. SwiftJsonUI has no SwiftJsonUIConfiguration.shared.textField, and its SwiftJsonUIConfiguration.shared.button (from 10.49.0) holds only the press animation's defaults (pressAnimate, pressAnimation), no corner radius; before 10.49.0 a line that sets .button does not compile.",
+    "ja": "`onClick` は必ず ViewModel のイベントにバインドする。遷移やビジネスロジックを Button の JSON 側に書くのは禁止（ViewModel 側に書く）。装飾だけで操作不能な「ボタン風」要素が必要なら、style を当てた View を使う。 `cornerRadius` を書かないと、3 面とも 0、つまり四角になる。既定はライブラリが決め、設定では変えられない。角を丸くしたい所には `cornerRadius` を書く。 SwiftJsonUI には SwiftJsonUIConfiguration.shared.textField が無く、SwiftJsonUIConfiguration.shared.button（10.49.0 から）が持つのは押した時の動きの既定（pressAnimate、pressAnimation）だけで、角の丸みは無い。10.49.0 より前は .button に値を入れる行はコンパイルが通らない。"
   },
   "aliasNotice": null,
   "kicker": "Component · Reference",
@@ -45,15 +45,15 @@
   "canonicalCode": "{\n  \"type\": \"Button\",\n  \"text\": \"@string/action_save\",\n  \"onClick\": \"@{onSave}\",\n  \"style\": \"primary_button\"\n}",
   "canonicalLanguage": "json",
   "statRequired": "0",
-  "statOptional": "20",
+  "statOptional": "22",
   "statEvents": "0",
   "statRequiredText": {
     "en": "0 required",
     "ja": "必須 0"
   },
   "statOptionalText": {
-    "en": "20 optional",
-    "ja": "任意 20"
+    "en": "22 optional",
+    "ja": "任意 22"
   },
   "statEventsText": {
     "en": "0 events",
@@ -740,6 +740,152 @@
                 "ja": ""
               },
               "type": "boolean | binding",
+              "required": ""
+            },
+            {
+              "id": "attr_animate",
+              "name": "animate",
+              "anchorId": "attr-animate",
+              "requiredChipText": "",
+              "requiredChipVisibility": "gone",
+              "deprecatedChipVisibility": "gone",
+              "accentBarColor": "var(--color-border)",
+              "nameTextStyle": "normal",
+              "nameFontColor": "var(--color-ink)",
+              "defaultChipText": "",
+              "defaultChipVisibility": "gone",
+              "enumChipsVisibility": "gone",
+              "aliasChipsVisibility": "gone",
+              "noteVisibility": "gone",
+              "typeChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": [
+                        {
+                          "id": "tc_0",
+                          "label": "boolean",
+                          "background": "var(--color-accent_secondary_tint)",
+                          "fontColor": "var(--color-accent_secondary_strong)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "enumChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "aliasChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "en": "Whether the node shrinks while pressed (the press animation). Absent: the app's button default (iOS SwiftJsonUIConfiguration.shared.button.pressAnimate, true unless the app sets it, drawn as the button always was; Android Configuration.Button.pressAnimate, false; web rjui.config.json button.pressAnimate, false). false: neither the shrink nor the pressed opacity; the colour feedback (tapBackground, highlightColor) stays. Writing `animation` without `animate` means true. The touch area does not shrink with the node. With reduce motion on (iOS Reduce Motion, Android remove animations / animator duration scale 0, web prefers-reduced-motion) the node does not shrink; the pressed opacity and the colours stay. Where animate or animation is written, a node that cannot be tapped (enabled: false, a canTap gate that is false, or userInteractionEnabled: false) does not move; a node that writes neither is drawn as it always was (an iOS Button keeps its press look).",
+                "ja": "押している間にノードが縮むかどうか（押した時の動き）。書かなければアプリのボタンの既定（iOS は SwiftJsonUIConfiguration.shared.button.pressAnimate。アプリが変えなければ true で、ボタンはこれまでどおりの見た目で描かれる。Android は Configuration.Button.pressAnimate で false。web は rjui.config.json の button.pressAnimate で false）。false なら縮みも押している間の薄めも無く、色の反応（tapBackground、highlightColor）は残る。animate を書かずに `animation` を書けば true の意味になる。タッチの範囲はノードと一緒に縮まない。動きを減らす設定（iOS の視差効果を減らす、Android のアニメーションを削除／アニメーター再生時間スケール 0、web の prefers-reduced-motion）がオンなら縮まず、押している間の薄めと色は残る。animate か animation を書いた所では、タップできないノード（enabled: false、false の canTap、userInteractionEnabled: false）は動かない。どちらも書かないノードはこれまでどおりに描かれる（iOS の Button は押した時の見た目を保つ）。"
+              },
+              "platformMatrixVisibility": "visible",
+              "platformIosLabel": {
+                "en": "✓ (SwiftUI mode only)",
+                "ja": "✓（SwiftUI モードのみ）"
+              },
+              "platformAndroidLabel": {
+                "en": "✓ (Compose mode only)",
+                "ja": "✓（Compose モードのみ）"
+              },
+              "platformWebLabel": "✓",
+              "note": {
+                "en": "",
+                "ja": ""
+              },
+              "type": "boolean",
+              "required": ""
+            },
+            {
+              "id": "attr_animation",
+              "name": "animation",
+              "anchorId": "attr-animation",
+              "requiredChipText": "",
+              "requiredChipVisibility": "gone",
+              "deprecatedChipVisibility": "gone",
+              "accentBarColor": "var(--color-border)",
+              "nameTextStyle": "normal",
+              "nameFontColor": "var(--color-ink)",
+              "defaultChipText": "",
+              "defaultChipVisibility": "gone",
+              "enumChipsVisibility": "gone",
+              "aliasChipsVisibility": "gone",
+              "noteVisibility": "visible",
+              "typeChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": [
+                        {
+                          "id": "tc_0",
+                          "label": "string",
+                          "background": "var(--color-chip_string_bg)",
+                          "fontColor": "var(--color-chip_string_fg)"
+                        },
+                        {
+                          "id": "tc_1",
+                          "label": "object",
+                          "background": "var(--color-surface_sunken)",
+                          "fontColor": "var(--color-ink)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "enumChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "aliasChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "en": "How the node changes while pressed. A string: \"scale\", \"none\", or a name the app registered (one registry for Button and View: iOS SwiftJsonUIConfiguration.shared.registerPressAnimation, Android Configuration.registerPressAnimation, web rjui.config.json pressAnimations). An object: {type: \"scale\"} (type is required in the object) with its numbers. Absent: the app's default animation for the node's kind. An unregistered name falls back to that default (logged once; one build warning on the web). \"none\" does not move or fade the node, even with animate: true. Bindings are not read.",
+                "ja": "押している間のノードの変わり方。文字列なら \"scale\"、\"none\"、またはアプリが登録した名前（Button と View で登録先は 1 つ: iOS は SwiftJsonUIConfiguration.shared.registerPressAnimation、Android は Configuration.registerPressAnimation、web は rjui.config.json の pressAnimations）。オブジェクトなら {type: \"scale\"}（オブジェクトでは type が必須）とその数値。書かなければ、そのノードの種類のアプリ既定の動き。登録していない名前はその既定に戻る（ログは 1 回、web ではビルドの警告が 1 件）。\"none\" は animate: true でもノードを動かさず、薄めもしない。binding は読まない。"
+              },
+              "platformMatrixVisibility": "visible",
+              "platformIosLabel": {
+                "en": "✓ (SwiftUI mode only)",
+                "ja": "✓（SwiftUI モードのみ）"
+              },
+              "platformAndroidLabel": {
+                "en": "✓ (Compose mode only)",
+                "ja": "✓（Compose モードのみ）"
+              },
+              "platformWebLabel": "✓",
+              "note": {
+                "en": "The object's numbers: `scale` (0.5–1.5, default 0.95) is the size while pressed, as a multiple, and the touch area does not shrink with it; `opacity` (0–1, default 0.8) is the background's opacity while pressed, as a multiple of its rest opacity, over the colour feedback; `duration` (0–1000, default 100) is the milliseconds of the change both ways. Needs SwiftJsonUI 10.49.0 or later and KotlinJsonUI 2.69.0 or later; a layout that writes neither animate nor animation runs on older versions as before.",
+                "ja": "オブジェクトの数値: `scale`（0.5–1.5、既定 0.95）は押している間の大きさの倍率で、タッチの範囲は一緒に縮まない。`opacity`（0–1、既定 0.8）は押している間の背景の不透明度で、ふだんの不透明度に掛ける倍率（色の反応の上に重なる）。`duration`（0–1000、既定 100）は行きと戻りの変化のミリ秒。SwiftJsonUI 10.49.0 以上と KotlinJsonUI 2.69.0 以上が要る。animate も animation も書かないレイアウトは、古い版でもこれまでどおり動く。"
+              },
+              "type": "string | object",
               "required": ""
             },
             {
@@ -2677,6 +2823,152 @@
                 "ja": ""
               },
               "type": "boolean | binding",
+              "required": ""
+            },
+            {
+              "id": "attr_animate",
+              "name": "animate",
+              "anchorId": "attr-animate",
+              "requiredChipText": "",
+              "requiredChipVisibility": "gone",
+              "deprecatedChipVisibility": "gone",
+              "accentBarColor": "var(--color-border)",
+              "nameTextStyle": "normal",
+              "nameFontColor": "var(--color-ink)",
+              "defaultChipText": "",
+              "defaultChipVisibility": "gone",
+              "enumChipsVisibility": "gone",
+              "aliasChipsVisibility": "gone",
+              "noteVisibility": "gone",
+              "typeChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": [
+                        {
+                          "id": "tc_0",
+                          "label": "boolean",
+                          "background": "var(--color-accent_secondary_tint)",
+                          "fontColor": "var(--color-accent_secondary_strong)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "enumChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "aliasChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "en": "Whether the node shrinks while pressed (the press animation). Absent: the app's button default (iOS SwiftJsonUIConfiguration.shared.button.pressAnimate, true unless the app sets it, drawn as the button always was; Android Configuration.Button.pressAnimate, false; web rjui.config.json button.pressAnimate, false). false: neither the shrink nor the pressed opacity; the colour feedback (tapBackground, highlightColor) stays. Writing `animation` without `animate` means true. The touch area does not shrink with the node. With reduce motion on (iOS Reduce Motion, Android remove animations / animator duration scale 0, web prefers-reduced-motion) the node does not shrink; the pressed opacity and the colours stay. Where animate or animation is written, a node that cannot be tapped (enabled: false, a canTap gate that is false, or userInteractionEnabled: false) does not move; a node that writes neither is drawn as it always was (an iOS Button keeps its press look).",
+                "ja": "押している間にノードが縮むかどうか（押した時の動き）。書かなければアプリのボタンの既定（iOS は SwiftJsonUIConfiguration.shared.button.pressAnimate。アプリが変えなければ true で、ボタンはこれまでどおりの見た目で描かれる。Android は Configuration.Button.pressAnimate で false。web は rjui.config.json の button.pressAnimate で false）。false なら縮みも押している間の薄めも無く、色の反応（tapBackground、highlightColor）は残る。animate を書かずに `animation` を書けば true の意味になる。タッチの範囲はノードと一緒に縮まない。動きを減らす設定（iOS の視差効果を減らす、Android のアニメーションを削除／アニメーター再生時間スケール 0、web の prefers-reduced-motion）がオンなら縮まず、押している間の薄めと色は残る。animate か animation を書いた所では、タップできないノード（enabled: false、false の canTap、userInteractionEnabled: false）は動かない。どちらも書かないノードはこれまでどおりに描かれる（iOS の Button は押した時の見た目を保つ）。"
+              },
+              "platformMatrixVisibility": "visible",
+              "platformIosLabel": {
+                "en": "✓ (SwiftUI mode only)",
+                "ja": "✓（SwiftUI モードのみ）"
+              },
+              "platformAndroidLabel": {
+                "en": "✓ (Compose mode only)",
+                "ja": "✓（Compose モードのみ）"
+              },
+              "platformWebLabel": "✓",
+              "note": {
+                "en": "",
+                "ja": ""
+              },
+              "type": "boolean",
+              "required": ""
+            },
+            {
+              "id": "attr_animation",
+              "name": "animation",
+              "anchorId": "attr-animation",
+              "requiredChipText": "",
+              "requiredChipVisibility": "gone",
+              "deprecatedChipVisibility": "gone",
+              "accentBarColor": "var(--color-border)",
+              "nameTextStyle": "normal",
+              "nameFontColor": "var(--color-ink)",
+              "defaultChipText": "",
+              "defaultChipVisibility": "gone",
+              "enumChipsVisibility": "gone",
+              "aliasChipsVisibility": "gone",
+              "noteVisibility": "visible",
+              "typeChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": [
+                        {
+                          "id": "tc_0",
+                          "label": "string",
+                          "background": "var(--color-chip_string_bg)",
+                          "fontColor": "var(--color-chip_string_fg)"
+                        },
+                        {
+                          "id": "tc_1",
+                          "label": "object",
+                          "background": "var(--color-surface_sunken)",
+                          "fontColor": "var(--color-ink)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "enumChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "aliasChips": {
+                "sections": [
+                  {
+                    "cells": {
+                      "data": []
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "en": "How the node changes while pressed. A string: \"scale\", \"none\", or a name the app registered (one registry for Button and View: iOS SwiftJsonUIConfiguration.shared.registerPressAnimation, Android Configuration.registerPressAnimation, web rjui.config.json pressAnimations). An object: {type: \"scale\"} (type is required in the object) with its numbers. Absent: the app's default animation for the node's kind. An unregistered name falls back to that default (logged once; one build warning on the web). \"none\" does not move or fade the node, even with animate: true. Bindings are not read.",
+                "ja": "押している間のノードの変わり方。文字列なら \"scale\"、\"none\"、またはアプリが登録した名前（Button と View で登録先は 1 つ: iOS は SwiftJsonUIConfiguration.shared.registerPressAnimation、Android は Configuration.registerPressAnimation、web は rjui.config.json の pressAnimations）。オブジェクトなら {type: \"scale\"}（オブジェクトでは type が必須）とその数値。書かなければ、そのノードの種類のアプリ既定の動き。登録していない名前はその既定に戻る（ログは 1 回、web ではビルドの警告が 1 件）。\"none\" は animate: true でもノードを動かさず、薄めもしない。binding は読まない。"
+              },
+              "platformMatrixVisibility": "visible",
+              "platformIosLabel": {
+                "en": "✓ (SwiftUI mode only)",
+                "ja": "✓（SwiftUI モードのみ）"
+              },
+              "platformAndroidLabel": {
+                "en": "✓ (Compose mode only)",
+                "ja": "✓（Compose モードのみ）"
+              },
+              "platformWebLabel": "✓",
+              "note": {
+                "en": "The object's numbers: `scale` (0.5–1.5, default 0.95) is the size while pressed, as a multiple, and the touch area does not shrink with it; `opacity` (0–1, default 0.8) is the background's opacity while pressed, as a multiple of its rest opacity, over the colour feedback; `duration` (0–1000, default 100) is the milliseconds of the change both ways. Needs SwiftJsonUI 10.49.0 or later and KotlinJsonUI 2.69.0 or later; a layout that writes neither animate nor animation runs on older versions as before.",
+                "ja": "オブジェクトの数値: `scale`（0.5–1.5、既定 0.95）は押している間の大きさの倍率で、タッチの範囲は一緒に縮まない。`opacity`（0–1、既定 0.8）は押している間の背景の不透明度で、ふだんの不透明度に掛ける倍率（色の反応の上に重なる）。`duration`（0–1000、既定 100）は行きと戻りの変化のミリ秒。SwiftJsonUI 10.49.0 以上と KotlinJsonUI 2.69.0 以上が要る。animate も animation も書かないレイアウトは、古い版でもこれまでどおり動く。"
+              },
+              "type": "string | object",
               "required": ""
             },
             {
