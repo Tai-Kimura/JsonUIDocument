@@ -37,8 +37,8 @@
     },
     "data": {
       "summary": {
-        "en": "Declares the ViewModel properties this Layout segment expects. Appears at the top of a Layout as `{ \"data\": [...] }`. On an include node it is an object map instead, laid over the including screen's data after `shared_data`. The same data name declared with two different types in two places is warned, checked across the whole screen after includes are expanded.",
-        "ja": "この Layout セグメントが ViewModel に期待するプロパティを宣言。Layout 先頭に `{ \"data\": [...] }` として現れる。include ノードではオブジェクトのマップになり、`shared_data` の後に include 元の画面の data に重なる。同じ data 名を違う型で 2 か所に宣言すると警告される（include を展開した後の画面全体で検査）。"
+        "en": "Declares the ViewModel properties this Layout segment expects. Appears at the top of a Layout as `{ \"data\": [...] }`. On an include node it is an object map instead, laid over the including screen's data after `shared_data`. The same data name declared with two different types in two places is warned, checked across the whole screen after includes are expanded. A declaration only hand-written code reads may write `\"usedInCode\": true` (jsonui-cli 2.6.27+): the build then does not warn that it is never used. Only the JSON true counts; the item is checked and generated as any other.",
+        "ja": "この Layout セグメントが ViewModel に期待するプロパティを宣言。Layout 先頭に `{ \"data\": [...] }` として現れる。include ノードではオブジェクトのマップになり、`shared_data` の後に include 元の画面の data に重なる。同じ data 名を違う型で 2 か所に宣言すると警告される（include を展開した後の画面全体で検査）。手書きのコードだけが読む宣言には `\"usedInCode\": true` を書ける（jsonui-cli 2.6.27 以上）。ビルドはその項目を「使われていない」と警告しなくなる。効くのは JSON の true だけで、項目の検査と生成はほかと同じ。"
       },
       "examples": [
         {
